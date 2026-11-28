@@ -138,7 +138,7 @@ feed-based (CPU/GPU/IO/OS) from the start rather than one flat stream.
 
 Windows/Xbox PDB matching is exact: a PDB matches a binary only by
 **GUID + age** (CodeView debug directory) or, for older formats,
-**timestamp + image size**. Consequences visible throughout the corpus:
+**timestamp + image size**. Consequences visible across the platform documentation:
 
 - Rebuilding identical source produces a *different* PDB GUID — symbols for a
   crash dump must come from the exact build.
@@ -251,4 +251,4 @@ procedure documents the exact expected structure:
 | Exact `xbconfig` dump-type key names | Types and configuration paths confirmed; exact key strings not extracted. |
 | Quiesce dump trigger conditions | Concept confirmed via life-cycle doc cross-reference (automatic-suspend-failure dumps); full trigger list not mined. |
 | Crash artifact rotation policy on console | Directional (fixed scratch area); no explicit rotation count found (contrast with the well-documented 20-file `.hix` rotation). |
-| WDP crash-data endpoint details | `windows-device-portal-on-xbox-crash-data.md` exists in corpus, not mined. |
+| WDP crash-data endpoint details | Windows Device Portal crash-data endpoint details remain undocumented here. |

@@ -5,7 +5,7 @@
 Confidence tags used here:
 
 - **[D]** documented Xbox platform fact.
-- **[S]** evidence from a local ATG sample.
+- **[S]** evidence from ATG sample behavior.
 - **[I]** inference or emulator-design conclusion.
 - **[G]** unresolved gap or version-sensitive unknown.
 
@@ -40,7 +40,7 @@ The important emulator consequence is that XDXR is **not merely a thin rename of
 
 [D] The standalone implementation can be used in shader stages that can allocate LDS/groupshared memory, principally compute and pixel. Compute is strongly preferred by the tooling documentation; PIX ray-path display is not available for inline traversal in draw events.
 
-[G] The local documentation contains references to the headers and sample code that includes them, but **not the headers themselves**. See `INLINE_TRAVERSAL.md`.
+[G] Available materials contain references to the headers and sample code that includes them, but **not the headers themselves**. See `INLINE_TRAVERSAL.md`.
 
 ### 2.3 Unsupported ray/pipeline flags
 

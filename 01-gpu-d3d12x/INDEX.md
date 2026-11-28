@@ -1,6 +1,6 @@
 # GPU, D3D12.X, Memory, and Textures
 
-This index covers the currently published first-batch documents in this directory. Additional domain batches may be added later.
+This index covers the documents in this directory.
 
 - [Barriers Sync Submission](BARRIERS_SYNC_SUBMISSION.md)
 - [D3D12X Api](D3D12X_API.md)

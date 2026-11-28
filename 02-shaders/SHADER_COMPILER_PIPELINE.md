@@ -67,7 +67,7 @@ DXIL is a relatively high-level, target-independent intermediate representation.
 - hardware-stage prologues and epilogues;
 - final interpolation/export instructions;
 - pipeline-specific input/output packing;
-- final wave width;
+- final backend-selected wave width (DXIL may carry a requested/required wave-size attribute, but absent or legacy metadata does not reveal the final backend choice);
 - register allocation and occupancy;
 - code patching inserted or enabled at pipeline creation.
 

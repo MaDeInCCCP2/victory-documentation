@@ -14,7 +14,7 @@ Confidence tags: **[D]** documented fact, **[S]** sample evidence, **[I]** infer
 
 [D] Inline traversal does not use the DXR scheduler and does not need scheduler scratch. It can therefore run on async compute as an ordinary compute workload, unlike DXR-style `DispatchRays`, which needs scratch management through the driver or `DispatchRaysX`.
 
-[D] Inline traversal is often faster than DXR 1.0 when little or no indirect shader dispatch is required. The 2024 deck reports real-title gains of 20%+ in suitable workloads; XFest 2022 reports lower VGPR requirements on the order of roughly ten VGPRs in its examples, while the KB-level summary notes examples around twenty fewer VGPRs. Treat exact numbers as content/GDK dependent, not constants.
+[D] Inline traversal is often faster than DXR 1.0 when little or no indirect shader dispatch is required. The 2024 deck reports real-title gains of 20%+ in suitable workloads; XFest 2022 reports lower VGPR requirements on the order of roughly ten VGPRs in its examples, while the high-level summary notes examples around twenty fewer VGPRs. Treat exact numbers as content/GDK dependent, not constants.
 
 [I] Architecturally, inline traversal is the closest Xbox feature to host DXR 1.1 `RayQuery` or Vulkan `rayQueryEXT`. Semantic lifting is preferable to instruction-level emulation of the entire hand-written traversal loop.
 
@@ -33,7 +33,7 @@ Documented variants:
 | `XDXRStandaloneTraverseShortStackNoMultibox.hlsli` | Divergent traversal without support for offline multibox BVHs; potentially slightly faster for runtime-only BVHs |
 | `XDXRStandaloneTraverseLongStack.hlsli` | Maximum stack of 32 nodes; can be faster on some content but can miss hits |
 
-**Explicit local gap.** These files were searched by name in available documentation and are absent:
+**Explicit gap.** These files were searched by name in available documentation and are absent:
 
 - `XDXRStandaloneTraverseShortStack.hlsli`
 - `XDXRStandaloneTraverseHT.hlsli`
@@ -234,15 +234,6 @@ Differential tests should cover miss, opaque hit, alpha-rejected hit, procedural
 
 ---
 
-## 10. Sample evidence map
-
-- **[S]** `DXRContent\InlineRT.hlsli` — wave32 define, short-stack header include, 8x4 compute group, sequential reuse of one query object, iteration/time heatmaps.
-- **[S]** `DXRSimpleLighting\RaytracingInline.hlsl` — compact standalone traversal usage in a conventional compute pass.
-- **[S]** `DXRProceduralGeo\InlineRaytracing.hlsl` — coherent `HT` header use with procedural geometry.
-- **[S]** `BVHIntrinsic` — manual hardware-intrinsic traversal, useful as an approximate lower-level reference but not the XDXR standalone header itself.
-- **[S]** `OfflineRT` — proves offline-built BVHs are intended to coexist with runtime/inline usage; not a source of standalone header internals.
-
----
 
 ## 11. Unresolved gaps
 

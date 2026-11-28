@@ -32,7 +32,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 2. GPU and presentation behaviors
+## 2. GPU and presentation behaviors
 
 ## 2.1 Static triangle bring-up — P0 [I]
 
@@ -182,7 +182,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 3. Memory, paging, and synchronization behaviors
+## 3. Memory, paging, and synchronization behaviors
 
 ## 3.1 Fixed, read-only, shared, and bank-switched memory — P0 [I]
 
@@ -282,7 +282,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 4. Shader and control-flow behaviors
+## 4. Shader and control-flow behaviors
 
 ## 4.1 Shader compilation artifacts and reflection — P0 [I]
 
@@ -366,7 +366,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 5. Texture layout, compression, and streaming behaviors
+## 5. Texture layout, compression, and streaming behaviors
 
 ## 5.1 Swizzled texture upload and mip tails — P0 [I/R]
 
@@ -418,7 +418,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 6. Raytracing behaviors
+## 6. Raytracing behaviors
 
 ## 6.1 Minimal raytracing pipeline and SBT — P1 [I]
 
@@ -486,7 +486,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 7. Storage, DirectStorage, and package streaming behaviors
+## 7. Storage, DirectStorage, and package streaming behaviors
 
 ## 7.1 Minimal DirectStorage load — P0 [I]
 
@@ -562,7 +562,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 8. Lifecycle, users, and persistence behaviors
+## 8. Lifecycle, users, and persistence behaviors
 
 ## 8.1 PLM event ordering — P0 [I]
 
@@ -630,7 +630,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 9. Input, audio, and networking behaviors
+## 9. Input, audio, and networking behaviors
 
 ## 9.1 Gamepad enumeration and timestamped readings — P0/P1 [I]
 
@@ -714,7 +714,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 10. Crash, exception, and diagnostic behaviors
+## 10. Crash, exception, and diagnostic behaviors
 
 ## 10.1 SEH, vectored, C++, and unhandled-filter ordering — P0 [I]
 
@@ -766,7 +766,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ---
 
-# 11. Legacy-sample behaviors that remain important
+## 11. Legacy-sample behaviors that remain important
 
 Some older Xbox One-era samples demonstrate mechanisms that remain conceptually important even when exact hardware support changed. They are useful because titles and engines carried the design patterns forward.
 
@@ -784,7 +784,7 @@ Do not reject a test merely because its originating sample targets an older cons
 
 ---
 
-# 12. Recommended adoption order
+## 12. Recommended adoption order
 
 ## Stage 1 — correctness kernel
 

@@ -99,7 +99,7 @@ Confidence tags: **[D]** documented fact, **[S]** sample evidence, **[I]** infer
 
 ## 6. Hang investigation (HIX) and common hang classes
 
-[D] HIX is the Xbox hang-investigation pipeline: hang dumps, shader hash/disassembly, command-buffer disassembly, register/fence state, developer blobs, bucketization. Relevant docs: `tools-console/hix/hix.md`, `tools-console/pix/pix-gpu-debugging.md`, DevDays 2024 GPU debugging deck.
+[D] HIX is the Xbox hang-investigation pipeline: hang dumps, shader hash/disassembly, command-buffer disassembly, register/fence state, developer blobs, bucketization. Relevant docs: the console HIX and PIX debugging documentation, DevDays 2024 GPU debugging deck.
 
 ### 6.1 RT-specific hang catalog (Aug 2023 deck + reference docs)
 

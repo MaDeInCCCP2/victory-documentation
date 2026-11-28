@@ -24,14 +24,14 @@ The SDK states that production modules in `bin/x64` carry two signatures: a norm
 - always pass a **full path**; relative paths are explicitly disallowed;
 - do not ship unsigned development or self-built interposer/plugin binaries in production.
 
-`include/sl_security.h` implements the reference flow: it loads `wintrust.dll` from System32, verifies the primary embedded signature, requires exactly one secondary signature, and checks that the nested signature chains to NVIDIA. `source/core/sl.security/secureLoadLibrary.cpp` shows the intended pattern: verify first, then `LoadLibraryW`.
+the Streamline SDK `sl_security.h` header implements the reference flow: it loads `wintrust.dll` from System32, verifies the primary embedded signature, requires exactly one secondary signature, and checks that the nested signature chains to NVIDIA. the Streamline SDK secure-loading implementation shows the intended pattern: verify first, then `LoadLibraryW`.
 
 ### 2.1 Emulator policy
 
 A robust emulator should implement this policy:
 
 1. Resolve the exact intended module path itself; never rely on default DLL search order.
-2. Canonicalize the path and reject relative paths,UNC paths unless explicitly supported, reparse-point surprises, and user-writable install locations for production builds.
+2. Canonicalize the path and reject relative paths, UNC paths unless explicitly supported, reparse-point surprises, and user-writable install locations for production builds.
 3. Verify Windows Authenticode and NVIDIA nested signature before loading.
 4. Record module path, size, SHA-256, Authenticode signer, and Streamline/NGX runtime versions.
 5. Use `LoadLibraryExW` with restrictive flags such as `LOAD_LIBRARY_SEARCH_SYSTEM32` and `LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR` where appropriate.

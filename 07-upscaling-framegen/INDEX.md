@@ -1,6 +1,6 @@
 # DLSS, Streamline, Frame Generation, and Reflex
 
-This index covers the currently published first-batch documents in this directory. Additional domain batches may be added later.
+This index covers the documents in this directory.
 
 - [Dlss Sr Integration](DLSS_SR_INTEGRATION.md)
 - [Frame Generation Mfg](FRAME_GENERATION_MFG.md)

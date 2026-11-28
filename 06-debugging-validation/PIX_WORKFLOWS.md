@@ -280,7 +280,7 @@ emulation of submission order still matters.
 
 ### 4.5 Hardware counter catalog (SPM) — the parts that matter for emulation validation
 
-The doc `pix-gpu-trace-overview.md` contains scenario tables (caching, geometry,
+The doc the GPU Trace overview contains scenario tables (caching, geometry,
 latency, memory, pixels, shaders, textures). Key counters for understanding
 what titles measure:
 
@@ -314,7 +314,7 @@ what titles measure:
   `GL2C_PERF_SEL_COMPRESSED_READ_REQ` / `_0_REQ` (DCC/HTile compressed or
   fast-clear reads).
 
-Full block glossary (from `pix-counters.md` and the GPU Trace glossary): CB
+Full block glossary (from the PIX counter documentation and the GPU Trace glossary): CB
 (color), DB (depth/stencil), CP (command processor), GE (geometry engine),
 GL1C/GL2C (L1/L2 caches; GL2C = TCC), GRBM, IA (input assembler), MC (memory
 controller), MDC (metadata cache), PA (primitive assembler), SC (scan
@@ -348,8 +348,8 @@ frequencies, host GPU idle gaps.
   Callgraph (with butterfly view), Memory Regions, Memory Region Details.
 - **Memory analysis** — allocation events, custom allocator support, live
   memory pies, virtual-memory views.
-- **File IO analysis** — Win32 (`pix-win32-fileio.md`) and DirectStorage
-  (`pix-directstorage.md`) lanes; NVMe write-monitor for the write-limits
+- **File IO analysis** — Win32 (the Win32 file-I/O analysis documentation) and DirectStorage
+  (the DirectStorage analysis documentation) lanes; NVMe write-monitor for the write-limits
   policy; xbcompress-related decompression events.
 - **Input analysis** — input readings and Dynamic Latency Input events.
 

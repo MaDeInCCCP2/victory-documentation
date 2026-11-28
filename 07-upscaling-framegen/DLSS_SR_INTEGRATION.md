@@ -10,7 +10,7 @@ The underlying DLSS guide places evaluation in post-processing, before tone mapp
 
 ### 2.1 Strictly required Streamline tags
 
-`source/plugins/sl.dlss/dlssEntry.cpp` treats these four resources as mandatory and returns a missing-input error if absent:
+the Streamline SDK DLSS plugin implementation treats these four resources as mandatory and returns a missing-input error if absent:
 
 | Streamline tag | Meaning | Dimensionality |
 |---|---|---|
@@ -21,7 +21,7 @@ The underlying DLSS guide places evaluation in post-processing, before tone mapp
 
 The Streamline markdown says the same: depth, motion vectors, render-resolution input color, and final-resolution output color are required.
 
-### 2.2 Optional inputs consumed by the local `sl.dlss` plugin source
+### 2.2 Optional inputs consumed by the Streamline SDK `sl.dlss` plugin implementation
 
 The local source explicitly attempts to read these optional tags:
 
@@ -37,7 +37,7 @@ Do not infer that every mask improves output. The DLSS 310.6 guide says the bias
 
 ### 2.3 Reactive/responsivity mask warning
 
-`sl_core_types.h` defines `kBufferTypeReactiveMaskHint`, `kBufferTypeTransparencyAndCompositionMaskHint`, and `kBufferTypeResponsivityMask`, but the local `sl.dlss` plugin source does **not** consume those tags. `ResponsivityMask` is consumed in the DLSS-D/Ray Reconstruction plugin, not DLSS SR. NGX parameter constants for a DLSS responsivity mask exist, but the ordinary D3D/Vulkan DLSS eval helper structures in this SDK do not expose it.
+`sl_core_types.h` defines `kBufferTypeReactiveMaskHint`, `kBufferTypeTransparencyAndCompositionMaskHint`, and `kBufferTypeResponsivityMask`, but the Streamline SDK `sl.dlss` plugin implementation does **not** consume those tags. `ResponsivityMask` is consumed in the DLSS-D/Ray Reconstruction plugin, not DLSS SR. NGX parameter constants for a DLSS responsivity mask exist, but the ordinary D3D/Vulkan DLSS eval helper structures in this SDK do not expose it.
 
 Therefore:
 

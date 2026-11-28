@@ -72,7 +72,7 @@ Streamline structures use embedded structure-type GUIDs and struct-version const
 
 ## 4. Versioning and capability model
 
-`include/sl_version.h` defines SDK 2.14.16 and packs it into `sl::kSDKVersion`. Pass this value to `slInit` unless intentionally testing compatibility behavior.
+the Streamline SDK `sl_version.h` header defines SDK 2.14.16 and packs it into `sl::kSDKVersion`. Pass this value to `slInit` unless intentionally testing compatibility behavior.
 
 There are four distinct version/capability questions:
 
@@ -129,7 +129,7 @@ The 2.14.16 header lists these relevant hook IDs:
 
 `eIDXGISwapChain_Destroyed` is internal and is not a host hooking target.
 
-**Documentation mismatch:** the markdown manual-hooking guide's example hook list omits `GetDesc`, while `include/sl_hooks.h` includes `eIDXGISwapChain_GetDesc`. Treat the header as authoritative and route `GetDesc` through the proxy when Streamline is enabled.
+**Documentation mismatch:** the markdown manual-hooking guide's example hook list omits `GetDesc`, while the Streamline SDK `sl_hooks.h` header includes `eIDXGISwapChain_GetDesc`. Treat the header as authoritative and route `GetDesc` through the proxy when Streamline is enabled.
 
 ### 6.3 Proxy-use rule
 

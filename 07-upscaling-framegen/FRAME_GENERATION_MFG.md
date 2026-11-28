@@ -66,7 +66,13 @@ Independent public evidence does establish that DLSS 4.5 x6 exists on GeForce RT
 
 Acceptable wording:
 
+- “The configured multiplier is active in the integration logs.”
+- “The presentation pipeline reports N presented frames per real frame.”
+
 Unacceptable wording without independent evidence:
+
+- “The GPU supports the mode in stock drivers.”
+- “The user-visible frame rate is truly N× native rendering.”
 
 Independent proof requires at least FrameView/display-change timing and preferably high-speed camera/photo-diode or frame-content evidence showing the intended real/generated cadence. See [VALIDATION_MATRIX.md](VALIDATION_MATRIX.md).
 

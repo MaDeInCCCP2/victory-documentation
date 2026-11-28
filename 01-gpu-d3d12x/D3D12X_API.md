@@ -18,7 +18,7 @@ High-confidence semantic deltas from PC D3D12:
 3. **No COPY command-list type** with `ID3D12GraphicsCommandList`. Instead: **`ID3D12XboxDmaCommandList`** — standard copy functionality **plus Xbox DMA engine extensions: LZ compress/decompress and JPEG decode**. Cross-platform code typically typedefs the copy-list interface.
 4. **No DXGI swap chains.** Displayable `ID3D12Resource`s are created with `D3D12_HEAP_FLAG_ALLOW_DISPLAY` and presented directly with `PresentX` (details in `BARRIERS_SYNC_SUBMISSION.md` §7). `GetFullscreenState` doesn't exist.
 5. **Indirect arguments excluded from GENERIC_READ.** Xbox `D3D12_RESOURCE_STATE_GENERIC_READ` = VERTEX_AND_CONSTANT_BUFFER | INDEX_BUFFER | COPY_SOURCE | NON_PIXEL_SHADER_RESOURCE | PIXEL_SHADER_RESOURCE — no INDIRECT_ARGUMENT. Indirect resources must be created with **`D3D12XBOX_RESOURCE_FLAG_ALLOW_INDIRECT_BUFFER`** and explicitly transitioned to `D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT`.
-6. **Alignment differences:** texture row-pitch alignment **1024 bytes** (PC: 256/512), constant-buffer placement alignment **16 bytes** (PC: 256). The PC 64KB/4MB buffer alignment requirement does not apply (validation may still warn).
+6. **Alignment differences:** copyable-footprint row pitch is **256-byte aligned** like the public copy-footprint contract, while hardware/XG tiling and placement can impose larger layout-specific alignment; do not conflate those constraints. Constant-buffer placement alignment **16 bytes** (PC: 256). The PC 64KB/4MB buffer alignment requirement does not apply (validation may still warn).
 7. **Descriptor heaps:** on Xbox, shader-visible heaps **can** be copy sources for `CopyDescriptors`/`CopyDescriptorsSimple` (PC forbids); copies use an efficient cached read-only view. Xbox extensions add descriptor heap types, direct descriptor manipulation, root signature composition/broadcast variants. GPU-visible descriptor heaps are write-combined memory — CPU reads are uncached and slow (the Xbox One ERA driver maintained a cached read alias; GDK does not). RTV/DSV heaps are always CPU-cached regardless of visibility.
 8. **Resource destruction is title-managed:** titles must insert fences after final GPU use of a resource and wait for them before releasing the object to refcount 0. The driver does not fully hide lifetime requirements.
 9. **Driver flavors:** retail (no validation at all — bad parameters corrupt/hang), instrumented (PIX, lightweight), debug (validation; affects timing). Selected via `D3D12XboxSetProcessDebugFlags` / `ID3D12Debug::SetProcessDebugFlags`; validation level via `ID3D12Device::SetDebugFlagsX`. **Only retail ships.**
@@ -80,7 +80,7 @@ D3D12XBOX_COMMAND_LIST_DESC { Type; Flags; NodeMask; ResourceBarrierBatchSize; }
 - `D3D12XBOX_COMMAND_LIST_FLAG_ENABLE_IB_CHAINING` — required for `CHAIN_SEGMENTS` execute behavior.
 - `ResourceBarrierBatchSize` — batching control for barrier packet generation.
 
-### Execution/submission (details in BARRIERS_SYNC_SUBMISSION.md §6)
+### Execution/submission (details in BARRIERS_SYNC_SUBMISSION.md §5)
 
 - `ExecuteCommandLists2X(Count, ppCommandLists, Token, Flags)` — frame-pipeline-token-aware execution. Flags: `NO_SWITCH_BUFFER` (skip SWITCH_BUFFER packet; title must guarantee same list isn't executed twice in a row) and `CHAIN_SEGMENTS` (one primary-ring-buffer kick instead of one per segment; needs IB-chainable lists). Graphics queues only at doc time. ATG recommends both flags.
 - `KickoffX` — force-complete and submit the in-progress segment of an asynchronously-executing (unclosed) command list.
@@ -92,7 +92,7 @@ D3D12XBOX_COMMAND_LIST_DESC { Type; Flags; NodeMask; ResourceBarrierBatchSize; }
 
 ### Command list methods of note (Series)
 
-- `ResourceBarrierX` — legacy-barrier superset returning the *action list* the driver computed (see BARRIERS doc §4).
+- `ResourceBarrierX` — legacy-barrier superset returning the *action list* the driver computed (see BARRIERS doc §3).
 - `SyncTopOfPipeX`/`SyncBottomOfPipeX` — raw cache/pipe sync primitives.
 - `Write32BitValueBottomOfPipe2X`/`Write64BitValueBottomOfPipe2X` — fence-like memory writes with sync control.
 - `PrefetchPipelineStateX`/`PrefetchMemoryX` — ATG suspects these are no longer wins on Scarlett ("check your old settings", slide 127).

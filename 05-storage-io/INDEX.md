@@ -1,6 +1,6 @@
 # Storage, DirectStorage, Compression, and File I/O
 
-This index covers the currently published first-batch documents in this directory. Additional domain batches may be added later.
+This index covers the documents in this directory.
 
 - [Compression Mdu](COMPRESSION_MDU.md)
 - [Directstorage Model](DIRECTSTORAGE_MODEL.md)

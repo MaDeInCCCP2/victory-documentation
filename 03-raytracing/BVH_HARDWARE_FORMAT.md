@@ -290,25 +290,6 @@ This is a compatibility fallback, not a performance path.
 
 ---
 
-## 10. Sample evidence
-
-### BVHIntrinsic
-
-[S] `BVHIntrinsic` demonstrates direct use of `__XB_BvhIntersectRay` and manual stack traversal. Key evidence:
-
-- node pointer conversion uses 64-byte units and low 3 type bits;
-- stack depth 28 DWORDs per thread was experimentally sufficient for that content;
-- the sample uses wave-sized groupshared stack layout and notes LDS capacity as an occupancy limiter;
-- the triangle traversal updates the ray extent to the nearest hit found so far;
-- because overlapping AABBs exist, first hit is not automatically closest;
-- the voxel scene stores application data in otherwise free child-pointer bits, showing that traversal metadata can be embedded in unused pointer space when a custom format controls the tree;
-- the software emulation is explicitly approximate, not a bit-perfect hardware model.
-
-### OfflineRT canonical conversion
-
-[S] OfflineRT demonstrates external hierarchy construction, conversion to canonical nodes, and use of `BuildRaytracingAccelerationStructureFromCanonicalBVH`. This validates the canonical structure as a real interoperable input path rather than dead reference documentation.
-
----
 
 ## 11. Unresolved gaps and acquisition priorities
 

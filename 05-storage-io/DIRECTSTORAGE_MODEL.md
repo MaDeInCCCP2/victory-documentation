@@ -65,7 +65,7 @@ Producers append read/status/fence/event entries at the enqueue head. `Submit` a
 
 `EnqueueRequest` normally copies the request into the ring in user mode; the caller can reuse or overwrite the `DSTORAGE_REQUEST` structure immediately after return. Request `Name` strings are different: the pointed-to string must remain live until request completion.
 
-Automatic submission occurs when the number of unsubmitted entries since the last submission becomes **strictly greater than half** of queue capacity. Exactly half does not trigger automatic submission. Automatic submission does not change notification ordering.
+Automatic submission occurs when the number of unsubmitted entries since the last submission becomes **strictly greater than half** of queue capacity. Exactly half does not trigger automatic submission. Some method-level platform documentation uses looser “half of capacity” wording, but this documentation intentionally adopts the stricter interface-level rule because it is the safer compatibility boundary. Automatic submission does not change notification ordering.
 
 If the ring is full, enqueue blocks/spins until an earlier entry completes. With normal auto-submit this cannot deadlock because outstanding entries are already progressing. If auto-submit is disabled by `CreateQueue1`, a full queue can stall until **another thread** calls `Submit`; the newer reference explicitly warns about this and emits a debug message when error display is enabled.
 

@@ -16,16 +16,16 @@ Frequency does not dynamically collapse because a title uses wide vector instruc
 The logical processor ordering exposes cluster structure. With SMT disabled the conceptual title/system layout is:
 
 ```text
-<T-T-T-T> <T-O-O-X>
+<T-T-T-T> <T-T-T-X>
 ```
 
 With SMT enabled:
 
 ```text
-<T-T-T-T-T-T-T-T> <T-T-T-T-O-O-X-X>
+<T-T-T-T-T-T-T-T> <T-T-T-T-T-T-X-X>
 ```
 
-In these diagrams `T` is title-visible, `O` is used by operating-system or other non-title work, and `X` is the reserved physical core. Angle brackets separate clusters. The important consequence is not the exact notation but the ordering rule: logical processors are grouped so that the title can distinguish same-core SMT siblings, same-cluster cores, and cross-cluster cores. Non-title OS work is concentrated toward the end of the title-visible core range rather than spread randomly through the game cores.
+In these diagrams `T` is title-visible and `X` is the reserved physical core. Angle brackets separate clusters. The important consequence is not the exact notation but the ordering rule: logical processors are grouped so that the title can distinguish same-core SMT siblings, same-cluster cores, and cross-cluster cores. Non-title OS work is concentrated toward the end of the title-visible core range rather than spread randomly through the game cores.
 
 On Xbox Series X|S the seventh title physical core is effectively dedicated to title use, unlike prior-generation arrangements in which system and title work could be more interleaved. This makes heavy use of seven worker lanes practical, but it does not make cross-cluster communication cheap.
 

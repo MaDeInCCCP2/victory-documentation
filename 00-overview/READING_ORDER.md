@@ -5,7 +5,7 @@ This guide orders the documentation so implementers build the correct mental mod
 ## Phase 0 — Correctness rules
 
 1. [Correctness Invariants](../08-emulator-design/CORRECTNESS_INVARIANTS.md) — non-negotiable memory, fence, descriptor, shader, texture, indirect-command, storage, lifecycle, and presentation semantics.
-2. [Regression Test Strategy](../06-debugging-validation/REGRESSION_TEST_STRATEGY.md) — read when available in the validation batch; until then use the validation guidance embedded in the domain chapters.
+2. [Regression Test Strategy](../06-debugging-validation/REGRESSION_TEST_STRATEGY.md) — read before designing the test program.
 3. [Subsystem Interaction Matrix](../08-emulator-design/SUBSYSTEM_INTERACTION_MATRIX.md) — dependency chains that prevent isolated implementation mistakes.
 
 ## Phase 1 — Platform and runtime foundation
@@ -85,7 +85,7 @@ Generated frames are never evidence that base rendering, shader translation, mem
 5. [Samples for Emulator Tests](../06-debugging-validation/SAMPLES_FOR_EMULATOR_TESTS.md)
 6. [Regression Test Strategy](../06-debugging-validation/REGRESSION_TEST_STRATEGY.md)
 
-The final three documents belong to the validation batch currently being completed. Until they are published, use the testing sections in the GPU, shader, storage, runtime, and emulator-design chapters.
+These documents complete the validation framework; use them together with the testing sections in the GPU, shader, storage, runtime, and emulator-design chapters.
 
 ## Phase 8 — Integration architecture
 

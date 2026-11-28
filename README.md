@@ -14,7 +14,7 @@ The documents are organized by subsystem:
 - [DLSS, Streamline, Frame Generation, and Reflex](07-upscaling-framegen/INDEX.md)
 - [Emulator Architecture and Implementation Design](08-emulator-design/INDEX.md)
 
-The main shader/compiler, system-runtime, debugging, and validation batches are included. Some proprietary byte-level formats and hardware implementation details remain explicitly marked as uncertain where independent verification is required.
+The main shader/compiler, system-runtime, debugging, and validation documents are included. Some proprietary byte-level formats and hardware implementation details remain explicitly marked as uncertain where independent verification is required.
 
 The documents are written as implementation-oriented technical summaries. They do not include SDK binaries, sample code, game assets, or external proprietary files.
 

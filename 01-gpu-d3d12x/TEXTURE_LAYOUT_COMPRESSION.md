@@ -17,7 +17,7 @@ The full 32-mode table with usage/RTV/DSV/3D permissions is in the Scarlett text
 | `64KB_D` | default for tiled (reserved/sparse) resources |
 | `64KB_R_X` | **default for render targets and UAVs; required for MSAA render targets** |
 | `64KB_Z_X` | **required for depth-stencil targets and FMASK metadata surfaces**; also the *only* DSV-allowed mode |
-| `256B_S/D` | small-tile modes; strong for post-process UAV access (see §6) |
+| `256B_S/D` | small-tile modes; strong for post-process UAV access (see §3) |
 | `*_T` (64KB only) | within-block pipe XOR — portable-ish alternative to `_X` |
 
 Driver selection evolves: October 2023 GDK changed non-RT 3D textures from `SW_64KB_R_X` to `SW_4KB_S` (memory savings 25–300 MB across six games, better 3D locality). `XGSuggestSwizzleMode` (Oct 2023) and `XGComputeOptimalSwizzleMode`/`XGComputeOptimalDepthStencilSwizzleMode` expose driver logic, with `OPTIMIZE_FOR_PERFORMANCE` vs `OPTIMIZE_FOR_MEMORY_FOOTPRINT` flags. **Emulator implication: titles increasingly do not choose modes manually — you must implement the same selection logic inputs (dimension/format/width/height/depth/sample count/bind flags) or parse the resulting layout from XG-computed data.**
@@ -85,7 +85,7 @@ the color/depth compression documentation + the CMask decoding documentation:
 
 the GPU architecture documentation + HiZDecode/HiStencil GDK samples:
 
-- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Encodes zMax/zMin (14-bit each), zRange (14-bit fixed + 6-bit delta), zMask (4-bit plane count/state), plus stencil pretest bits (sRes0/sRes1) and stencil memory format sMem (2 bits), with layout variants depending on stencil enable and VRS (2-bit or 4-bit VRS forms) — Figures 5–8 of the GPU architecture documentation.
+- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Uses variant/union layouts rather than one simultaneous flat field set: z-only forms carry zMask plus zMin/zMax-style range data; z+stencil forms reuse bits for stencil pretest state and stencil-memory format; VRS forms reuse additional bits for shading-rate data — Figures 5–8 of the GPU architecture documentation.
 - zMask: 0 = clear-uninitialized; 1–8/9–14 = N compressed Z planes (non-linear mapping: 9→10, 10→11, 11→13, 12→14 planes); 13 = 15 planes *or* expanded-and-clear; 14 = 16 planes; 15 = fully expanded. sMem: 0 clear / 1 single-value / 2 expanded-clear / 3 expanded.
 - Enabling texture compatibility on depth shrinks worst-case depth-plane storage 16→4 planes; simple geometry (shadow maps) often fits in fewer.
 - Depth-plane data itself is the compressed Z storage referenced by zMask; decoding is documented by the HiZDecode sample (the samples are the normative reference — gap: exact plane packing is sample-source-only, not in markdown docs).
@@ -95,7 +95,7 @@ the GPU architecture documentation + HiZDecode/HiStencil GDK samples:
 
 - BCPack = rANS-based compression designed for BCn texture data; zlib (32 KB window) also supported; both can chain. **Two hardware decompression units in parallel, combined write >6 GB/s**, driven through DirectStorage (negligible CPU).
 - XBTC tool produces archive files with per-stream TOC; streams can be sized by memory pages or mip levels for streaming granularity. `XBTC.dll` exposes BCn encode, **tile/detile**, compress/decompress for offline tooling.
-- Implication for emulators: texture content in game packages is typically **pre-swizzled BCn, compressed with BCPack** — you need BCn decode (or host-native BCn), the console swizzle detiling, and possibly BCPack/zlib decompression before or instead of GPU upload. DirectStorage can swizzle *during* decompression; layouts chosen at build time by XG logic.
+- Implication for emulators: texture content in game packages is typically **pre-swizzled BCn, compressed with BCPack** — you need BCn decode (or host-native BCn), the console swizzle detiling, and possibly BCPack/zlib decompression before or instead of GPU upload. DirectStorage supports compression-block shuffle/rearrangement modes during decompression, but those modes must not be confused with final GPU texture detiling; final tiled texture conversion remains a separate XG/title/emulator responsibility unless proven otherwise.
 - Sampler-feedback/PRT texture streaming interacts: feedback maps are small textures (e.g. 16×32 per texture), mip residency granularity follows the block/tail structure above; min-mip SRVs (`CreateMinMipShaderResourceViewX`) read only resident mips.
 
 ## 8. Detiling guidance for emulator implementers

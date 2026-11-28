@@ -204,13 +204,6 @@ From the August 2023 deck and reference docs:
 
 ---
 
-## 11. Sample evidence
-
-- **[S]** OfflineRT `readme.md` lines 84-128: PC UMD build executes immediately on CPU; CPU virtual addresses; Embree quality claims; serialization/deserialization flow; async-pipe recommendation.
-- **[S]** OfflineRT demonstrates runtime vs offline BVH toggle with measured size/performance stats in-HUD.
-- **[S]** OfflineRT March 2024 update demonstrates `BuildRaytracingAccelerationStructureFromCanonicalBVH` for custom hierarchies.
-
----
 
 ## 12. Unresolved gaps
 
