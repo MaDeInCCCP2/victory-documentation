@@ -11,7 +11,7 @@
 
 ## 1. High-confidence semantic deltas from PC D3D12
 
-From `d3d12x-differences-from-pc.md` (unless noted):
+High-confidence semantic deltas from PC D3D12:
 
 1. **Command queues are NOT thread-safe.** The title must synchronize threaded access itself; misuse corrupts command streams and hangs the GPU. (PC queues are internally synchronized.)
 2. **Queue multiplicity:** only one queue of each type via the standard API. `CreateCommandQueueX` allows explicit pipe/engine and queue-index selection — but still **only one graphics queue** ever. One compute or copy/DMA queue per available pipe/engine+index.

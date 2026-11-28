@@ -6,7 +6,7 @@
 
 - "Scarlett" is the Xbox Series X|S platform generation. The Series X GPU/SoC is **Anaconda**; the Series S is **Lockhart**. Both share *the same architecture* — Microsoft states the same code runs on both, with only performance-level differences (GPU overview, "Introduction"/Fig.1 discussion).
 - The design is AMD RDNA-family hardware described with Microsoft-specific terminology. Microsoft's **WGP** (Work Group Processor) is logically equivalent to **two Xbox One CUs**, i.e. roughly one RDNA "workgroup processor"/dual-CU. SIMD width is 32 lanes natively.
-- There is **no ESRAM** on Series X|S (it was already removed on Xbox One X). Watch out: some older cross-gen GDK docs (e.g. `d3d12x-differences-from-pc.md`) still mention ESRAM — that text is Xbox One-era legacy and does not apply to Series X|S.
+- There is **no ESRAM** on Series X|S (it was already removed on Xbox One X). Watch out: some older cross-gen GDK docs (e.g. older cross-generation documentation) still mention ESRAM — that text is Xbox One-era legacy and does not apply to Series X|S.
 
 ## 2. Hierarchy and block diagram model
 
@@ -76,7 +76,7 @@ Memory subsystem (per console, physical): Series X — 16 GiB GDDR6, 320-bit bus
 
 ## 5. Cache hierarchy and memory model
 
-Cache line is **128 bytes** on all GPU caches (Xbox One: 64). Caches are **physically tagged** on Scarlett (virtually tagged on Xbox One). GPU overview Table 10/Fig. 10 + `gpu-synchronization-scarlett.md`:
+Cache line is **128 bytes** on all GPU caches (Xbox One: 64). Caches are **physically tagged** on Scarlett (virtually tagged on Xbox One). GPU overview Table 10/Fig. 10 + the GPU synchronization documentation:
 
 | Cache | Size | Location | Notes |
 |---|---|---|---|

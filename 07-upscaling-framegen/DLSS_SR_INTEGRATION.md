@@ -123,7 +123,7 @@ Depth is used for tracking/occlusion and, when required, camera-motion generatio
 
 Do not include jitter in projection matrices; pass it separately. Use the display/output aspect ratio for reconstruction correctness when internal render aspect differs dynamically.
 
-**SDK documentation mismatch:** markdown copies of `Constants` still show `renderingGameFrames`, but `include/sl_consts.h` in this SDK does not contain that field. `APIChangesAndImprovements.md` says the "not rendering game frames" flag was removed. Do not compile against it. For menus/loading/cutscenes, disable FG or null invalid tags instead.
+**SDK documentation mismatch:** markdown copies of `Constants` still show `renderingGameFrames`, but `include/sl_consts.h` in this SDK does not contain that field. The SDK API-change notes says the "not rendering game frames" flag was removed. Do not compile against it. For menus/loading/cutscenes, disable FG or null invalid tags instead.
 
 ## 7. Jitter and temporal reset
 

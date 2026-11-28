@@ -2,13 +2,13 @@
 
 ## 1. Swizzle modes — the 32-mode system
 
-Scarlett tiling is **completely different** from Xbox One tile modes — other than linear, no shared patterns exist (scarlett-tex-layouts.md). Each resource selects one of 32 modes encoded as `XG_SWIZZLE_MODE` (xg_xs reference). Name anatomy: `{BLOCK}_{MICROTILE}[_{PIPEXOR}]`:
+Scarlett tiling is **completely different** from Xbox One tile modes — other than linear, no shared patterns exist . Each resource selects one of 32 modes encoded as `XG_SWIZZLE_MODE` (xg_xs reference). Name anatomy: `{BLOCK}_{MICROTILE}[_{PIPEXOR}]`:
 
 1. **Block size**: `LINEAR`, `256B`, `4KB`, `64KB`, or `VAR` (variable: 512 KB on Anaconda, 128 KB on Lockhart; VAR modes exist in the enum but are marked **"not yet supported"** in the xg_xs reference and are not driver-selected). Block size is in **bytes**, not texels — bigger texel formats mean fewer texels per block (inversion of the Xbox One 8×8-element rule).
 2. **Microtiling pattern**: `S` (D3D12-standard-style), `D` (native Scarlett), `Z` (depth-optimized), `R` (rendertarget-optimized). S and D identical for some element sizes. Patterns differ between 2D and 3D textures and per element size.
 3. **Pipe XOR**: none, `X` (pipe swizzle spanning multiple blocks), `T` (pipe swizzle confined within each block). **All X/T modes are hardware-configuration-specific — different layouts on Anaconda vs Lockhart.** ATG slide 128 is explicit: *"Don't ship textures in these formats!"* unless deliberately console-specific.
 
-The full 32-mode table with usage/RTV/DSV/3D permissions is in `scarlett-tex-layouts.md` — essential rows:
+The full 32-mode table with usage/RTV/DSV/3D permissions is in the Scarlett texture-layout reference — essential rows:
 
 | Mode | Role |
 |---|---|
@@ -24,7 +24,7 @@ Driver selection evolves: October 2023 GDK changed non-RT 3D textures from `SW_6
 
 ## 2. Mipmap memory layout (reversed order!)
 
-Scarlett-specific layout rules (scarlett-tex-layouts.md):
+Scarlett-specific layout rules :
 
 - **Mip levels are stored smallest-first**: the mip tail (all mips smaller than one block, packed together, 256 B-aligned) sits at **offset 0**, followed by progressively larger mips; mip 0 is at the *highest* offset. Opposite of Xbox One-era intuition and of PC tiled-layout intuition.
 - Block-mode padding: each mip level's width/height/depth is padded to the block dimensions for its swizzle mode, so mip offsets are block-aligned. BC formats: one "texel element" = one 4×4 compression block.
@@ -62,9 +62,9 @@ ATG guidance: writes matter more than reads (GPUs hide read latency; writes back
 
 ## 4. DCC — delta color compression
 
-From gpu-overview.md "Depth Block and Color Block" + ATG slides 109–113:
+From the GPU architecture documentation "Depth Block and Color Block" + ATG slides 109–113:
 
-- Lossless compression of color surfaces. **Metadata = 8-bit key per 256-byte surface block** (256 B = one CB color-cache line). Each block = 4 sectors × 64 B. Key encoding: 2 bits per sector-ish scheme where trailing zeros count consecutive compressed sectors; upper bits encode compressed size in 32 B units. Example: key `0b01001000` = whole 256 B block compressed to 96 B. Encodings producing compressed ≥ uncompressed size are treated as uncompressed (illegal except 64 B cases). Full key tables: figures 9 + Tables 8–9 of gpu-overview.md.
+- Lossless compression of color surfaces. **Metadata = 8-bit key per 256-byte surface block** (256 B = one CB color-cache line). Each block = 4 sectors × 64 B. Key encoding: 2 bits per sector-ish scheme where trailing zeros count consecutive compressed sectors; upper bits encode compressed size in 32 B units. Example: key `0b01001000` = whole 256 B block compressed to 96 B. Encodings producing compressed ≥ uncompressed size are treated as uncompressed (illegal except 64 B cases). Full key tables: figures 9 + Tables 8–9 of the GPU architecture documentation.
 - **Fast clear** shares the key space: special codes mark whole blocks cleared; fast-clear colors are restricted — RGBA must be one of [0,0,0,0], [0,0,0,1], [1,1,1,0], [1,1,1,1]; depth fast clears 0.0/1.0 with stencil 0.
 - **Metadata initialization rule (correctness-critical)**: DCC surfaces must be initialized with `ClearRenderTargetView` or `DiscardResource` before use — **`ClearUAV` does not touch metadata**; failure ⇒ flickering artifacts. Clears must be full-image (all array slices in one clear) for fast-clear encoding.
 - Scarlett enhancements: DCC compressor/decompressor **inside L2**; DCC-compressed RTs/UAVs/swap-chain/DMA buffers **readable without pre-decompression** ("texture compatibility", TC); overwrite combiner detects full-256B-block overwrites to skip key reads (improved for MRT vs Xbox One X); display hardware scans out DCC directly.
@@ -73,19 +73,19 @@ From gpu-overview.md "Depth Block and Color Block" + ATG slides 109–113:
 
 ## 5. CMask / FMask (MSAA color compression)
 
-color-and-depth-compression.md + cmask-decoding.md:
+the color/depth compression documentation + the CMask decoding documentation:
 
 - **FMask**: per-sample pointer (1/2/3 bits for 2x/4x/8x MSAA) indexing which stored fragment holds the sample's color. No memory footprint reduction — bandwidth reduction only (only referenced fragments read/written/blended).
 - **CMask**: one **4-bit nibble per 8×8-pixel tile**. Interpretation depends on MSAA/fast-clear/VRS config (5 variants): (1) non-MSAA+fastclear: 4 bits = per-subtile "touched" flags; (2) MSAA+fastclear: 2 upper bits fast clear, 2 lower bits = FMask bitplane count; (3) MSAA no-fastclear: upper bits forced 1; (4–5) fast-clear bits **repurposed as exported VRS rate hint** (Scarlett-only feature).
-- Subtile layouts for variant (1) depend on bpp×swizzle-microtile: table in cmask-decoding.md — e.g. 32bpp: CM2 (2×2 grid, standard order) for D/Z modes but **CM3 (2×2, rotated order)** for S modes; 128bpp: CM3 for D/S, CM2 for R. Scarlett MSAA is always `SW_*_R` microtile with **CMM1** subtile layout (two 8×4 subtiles).
+- Subtile layouts for variant (1) depend on bpp×swizzle-microtile: table in the CMask decoding documentation — e.g. 32bpp: CM2 (2×2 grid, standard order) for D/Z modes but **CM3 (2×2, rotated order)** for S modes; 128bpp: CM3 for D/S, CM2 for R. Scarlett MSAA is always `SW_*_R` microtile with **CMM1** subtile layout (two 8×4 subtiles).
 - Fast clear elimination: untouched tiles must be back-filled with the clear color when the surface transitions write→read — the "fast clear eliminate" cost. Matching viewport to render target size matters: a small viewport in a large RT makes elimination expensive (DevDays GR08).
-- The "**CMask trick**" remains valid: read CMask in a shader to detect rasterizer-touched tiles (e.g. cheap UI compositing). CMask fast clear is **incompatible with VRS hint export** (bits are shared). Sample: MiniEngine `ColorDecompressUtility.hlsli` `GetCMask`; full decode shader in cmask-decoding.md (bit extraction via `__XB_UBFE`).
+- The "**CMask trick**" remains valid: read CMask in a shader to detect rasterizer-touched tiles (e.g. cheap UI compositing). CMask fast clear is **incompatible with VRS hint export** (bits are shared). Sample: MiniEngine `ColorDecompressUtility.hlsli` `GetCMask`; full decode shader in the CMask decoding documentation (bit extraction via `__XB_UBFE`).
 
 ## 6. HTile (depth/stencil compression metadata)
 
-gpu-overview.md + HiZDecode/HiStencil GDK samples:
+the GPU architecture documentation + HiZDecode/HiStencil GDK samples:
 
-- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Encodes zMax/zMin (14-bit each), zRange (14-bit fixed + 6-bit delta), zMask (4-bit plane count/state), plus stencil pretest bits (sRes0/sRes1) and stencil memory format sMem (2 bits), with layout variants depending on stencil enable and VRS (2-bit or 4-bit VRS forms) — Figures 5–8 of gpu-overview.md.
+- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Encodes zMax/zMin (14-bit each), zRange (14-bit fixed + 6-bit delta), zMask (4-bit plane count/state), plus stencil pretest bits (sRes0/sRes1) and stencil memory format sMem (2 bits), with layout variants depending on stencil enable and VRS (2-bit or 4-bit VRS forms) — Figures 5–8 of the GPU architecture documentation.
 - zMask: 0 = clear-uninitialized; 1–8/9–14 = N compressed Z planes (non-linear mapping: 9→10, 10→11, 11→13, 12→14 planes); 13 = 15 planes *or* expanded-and-clear; 14 = 16 planes; 15 = fully expanded. sMem: 0 clear / 1 single-value / 2 expanded-clear / 3 expanded.
 - Enabling texture compatibility on depth shrinks worst-case depth-plane storage 16→4 planes; simple geometry (shadow maps) often fits in fewer.
 - Depth-plane data itself is the compressed Z storage referenced by zMask; decoding is documented by the HiZDecode sample (the samples are the normative reference — gap: exact plane packing is sample-source-only, not in markdown docs).

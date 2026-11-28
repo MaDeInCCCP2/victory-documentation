@@ -7,7 +7,6 @@ Windows-host emulator can reproduce and what it cannot.
 
 `xhit/xhit-tool.md`, `pix/pix-shader-exceptions-live-debugging.md`,
 `pix/pix-on-demand-live-debugging.md`, `pix/pix-shader-exception-detection.md`,
-`pix/gpu/pix-shader-debugging.md`,
 `features/graphics/overviews/presentations/xdd2024/gpu-debugging-tips-and-tricks.md`,
 DRED skeletons in `gc/reference/graphics/d3d12/{enums,structs}/*dred*`,
 `gc/reference/graphics/d3d12_x*/**/id3d12device*_*.md` API references.
@@ -306,7 +305,7 @@ recommended for retail. Flags include `NO_TERMINATION`, `NO_BREAK` (skips
 create+signal a fence, poll `GetCompletedValue` with a ~5 s timeout, then
 report. PIX's Report GPU Halt tile (March 2024+) offers the same without code.
 
-### 7.4 Offline shader debugging limitations (from pix-shader-debugging.md)
+### 7.4 Offline shader debugging limitations (from the shader-debugging documentation)
 
 - **Spilled variables** (scratch memory) not inspectable.
 - **Dead code** variables never inspectable; workaround: `__XB_PreserveValue(x)`
@@ -428,7 +427,7 @@ some cases "(~V)" where validation can't be cleanly disabled so the hang won't
 reproduce in validated builds.
 
 detect, and correctly report the same fault class? See
-`REGRESSION_TEST_STRATEGY.md` §fault-injection.
+the regression-test fault-injection strategy.
 
 ---
 

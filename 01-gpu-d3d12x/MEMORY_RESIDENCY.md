@@ -25,7 +25,7 @@ Title-available memory (MiB) history: Series X — Standard mode 10,208 / Advanc
 
 - Page granularities: **4 KB, 64 KB (base graphics page), 2 MB large pages** (2 MB = 32 contiguous 64 KB pages). ERA's `MEM_LARGE_PAGES`/4 MB pages are gone: use `MEM_64K_PAGES` / `MEM_2MB_PAGES`.
 - `XMemVirtualAlloc` is the title API (plain `VirtualAlloc` is stock-Windows only, no graphics). `XMemVirtualQuery` returns extended info (page size, pool ownership, CPU+GPU protection, tag).
-- **Commit semantics differ by page size** (virtual-memory-allocator.md): 4 KB commits are lazy (counted at commit time, physically backed on first touch — guaranteed because the count was reserved). 64 KB/2 MB commits are eager: contiguous physical pages must exist *at commit time*, because large pages need contiguous physical 4 KB runs. Fragmentation can therefore fail large-page allocations even when total free memory suffices.
+- **Commit semantics differ by page size** (the virtual-memory allocator documentation): 4 KB commits are lazy (counted at commit time, physically backed on first touch — guaranteed because the count was reserved). 64 KB/2 MB commits are eager: contiguous physical pages must exist *at commit time*, because large pages need contiguous physical 4 KB runs. Fragmentation can therefore fail large-page allocations even when total free memory suffices.
 - The memory manager keeps separate free lists per page size — and per bandwidth class in Advanced mode (six lists total). Defragmentation coalesces 4 KB pages by copying; pages from `XMemAllocatePhysicalPages` are never movable, nor are pages in use by hardware (e.g. file-I/O destinations).
 - Cache-attribute conversion (`PAGE_READWRITE` ↔ `PAGE_WRITECOMBINE`) is expensive: TLB flush + L1/L2/L3 invalidation on all CPU cores.
 - Page trimming heuristic: rapid land-grab allocations trigger aggressive background working-set trimming (reconstructable pages first — read-only file mappings, file cache).
@@ -33,14 +33,14 @@ Title-available memory (MiB) history: Series X — Standard mode 10,208 / Advanc
 
 ## 4. Graphics memory types and protection flags
 
-`XMEM_GRAPHICS` memory is CPU+GPU accessible and **mapped into GPU page tables at commit**. Graphics allocations must carry exactly one `PAGE_GRAPHICS_*` protection (`NOACCESS/READONLY/READWRITE/EXECUTE/EXECUTE_READ/EXECUTE_READWRITE`) plus optional modifiers — there is no default inferred from CPU protection (graphics-memory-overview.md):
+`XMEM_GRAPHICS` memory is CPU+GPU accessible and **mapped into GPU page tables at commit**. Graphics allocations must carry exactly one `PAGE_GRAPHICS_*` protection (`NOACCESS/READONLY/READWRITE/EXECUTE/EXECUTE_READ/EXECUTE_READWRITE`) plus optional modifiers — there is no default inferred from CPU protection (the graphics memory overview):
 
 | Modifier | Meaning |
 |---|---|
 | `PAGE_GRAPHICS_COHERENT` | GPU-coherent ("onion") memory — coherent with CPU cache |
 | `PAGE_GRAPHICS_NOCACHE` | **Series X|S only** — GPU does not cache these pages at all |
 
-Key memory flavors (the garlic/onion table in graphics-memory-overview.md):
+Key memory flavors (the garlic/onion table in the graphics memory overview):
 - **"Garlic"** = CPU write-combined, GPU noncoherent — the default graphics memory; CPU writes should be full cache lines.
 - **"Onion"** = CPU cached + GPU coherent — for CPU-dirty-read data.
 - **"Cached garlic"** = CPU cached, GPU noncoherent — supported on Series in all 3 RW combinations (Xbox One GDK disallows CPU-RO+GPU-RW). Requires explicit cache management discipline at 64-byte-line granularity; note cached garlic is *encrypted memory* and partial writes incur encryption penalties, possibly reducing peak noncoherent bandwidth.
@@ -55,9 +55,9 @@ Title-accessible physical memory management (xmem reference):
 - `XMemVirtualAlloc(..., MEM_RESERVE | MEM_64K_PAGES or MEM_2MB_PAGES, XMEM_CPU/XMEM_GRAPHICS | XMEM_MAPPABLE, ...)` — reserve a *mappable* VA region.
 - `XMemMapPhysicalPages(addr, count, pageArrayOrNULL)` / `XMemMapPhysicalPagesScatter` — map/unmap physical pages into reservations. Unmapping (NULL array) keeps the VA reservation. For `MEM_2MB_PAGES` reservations only the first page of each 2 MB cluster is referenced.
 - The same physical page can be mapped at multiple VAs (within documented constraints) — this is how intentional aliasing (e.g. stencil fast-fill overlay) is expressed.
-- `XMemTransferMemory` — move memory budget between title/kernel accounting (kernel memory is a separately constrained budget; see `kernel_memory_usage.md`; March 2024 GDK reduced DirectStorage/network kernel costs).
-- `XMEM_SET_ALLOCATION_HOOKS`, `XMemSetAllocationHooks`, `XMemGetAllocationStatistics`, `XMemGetWorkingSetStatistics`, 4-character tags (`XMemMakeTag`) — instrumentation hooks; D3D12 allocations are tagged `eXALLOCAllocatorId_D3D`(128) with object-type IDs (command buffer=1, writeback=2, resource=4, shader=15, page table entry=17, presentable=19, cached garlic=20, tiled resource=22, low-4GB types 23/24; CPU objects 64+ — full table in `d3d12x-xmemalloc-objecttypes.md`).
-- October 2023 GDK: writeable file mappings (`eXMEMOPT_ALLOW_WRITEABLE_FILEMAPPINGS` via `XMemSetOption`), enabling NVMe-backed heap-like pools, subject to a **1 GB per 5 min writeback limit**; see `writeable-file-mappings.md`.
+- `XMemTransferMemory` — move memory budget between title/kernel accounting (kernel memory is a separately constrained budget; see the kernel-memory accounting documentation; March 2024 GDK reduced DirectStorage/network kernel costs).
+- `XMEM_SET_ALLOCATION_HOOKS`, `XMemSetAllocationHooks`, `XMemGetAllocationStatistics`, `XMemGetWorkingSetStatistics`, 4-character tags (`XMemMakeTag`) — instrumentation hooks; D3D12 allocations are tagged `eXALLOCAllocatorId_D3D`(128) with object-type IDs (command buffer=1, writeback=2, resource=4, shader=15, page table entry=17, presentable=19, cached garlic=20, tiled resource=22, low-4GB types 23/24; CPU objects 64+ — full table in the XMem allocation object-type reference).
+- October 2023 GDK: writeable file mappings (`eXMEMOPT_ALLOW_WRITEABLE_FILEMAPPINGS` via `XMemSetOption`), enabling NVMe-backed heap-like pools, subject to a **1 GB per 5 min writeback limit**; see the writeable-file-mapping documentation.
 
 ## 6. GPU page mappings on the GPU timeline
 

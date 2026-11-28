@@ -82,7 +82,7 @@ From the d3d12_xs reference pages (`SyncTopOfPipeX`, `SyncBottomOfPipeX`, `Signa
 
 ## 7. Presentation and frame pacing (`PresentX` et al.)
 
-Frame-scheduling-and-presentation.md — there is **no swapchain object**; instead:
+the frame-scheduling documentation — there is **no swapchain object**; instead:
 
 ### Plane-based present
 

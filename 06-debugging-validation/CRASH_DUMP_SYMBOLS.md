@@ -85,7 +85,7 @@ patterns verbatim. Recommended design:
 
 1. Shared-memory block + named events at emulator startup; on crash, write
    exception record, thread ID, and identity of the running title (executable
-   path, title ID, `.xbld` version stamp — see `BVT_SUBMISSION_VALIDATION.md`).
+   path, title ID, `.xbld` version stamp — see the validation chapter).
    memory manager, a snapshot of *emulated* memory metadata (guest VA → host
    VA mappings, emulated module list).
 3. `WerRegisterFile` attachments: rolling emulation log, recent translated
@@ -207,7 +207,7 @@ procedure documents the exact expected structure:
 
 1. **`.xbld` provenance**: Xbox executables are PE/PE32+ binaries with a custom
    `.xbld` section carrying the GDK build version stamp (details in
-   `BVT_SUBMISSION_VALIDATION.md`). The loader should parse and log it — the
+   the validation chapter). The loader should parse and log it — the
    most reliable provenance fact available about a game binary.
 2. **Module composition**: the symstore inventory above is the empirical
    should version its implementation modules consistently because titles may
@@ -235,4 +235,4 @@ procedure documents the exact expected structure:
 | Exact `xbconfig` dump-type key names | Types and configuration paths confirmed; exact key strings not extracted. |
 | Quiesce dump trigger conditions | Concept confirmed via life-cycle doc cross-reference (automatic-suspend-failure dumps); full trigger list not mined. |
 | Crash artifact rotation policy on console | Directional (fixed scratch area); no explicit rotation count found (contrast with the well-documented 20-file `.hix` rotation). |
-| WDP crash-data endpoint details | `windows-device-portal-on-xbox-crash-data.md` not yet fully analyzed. |
+| WDP crash-data endpoint details | the Windows Device Portal crash-data endpoint details not yet fully analyzed. |

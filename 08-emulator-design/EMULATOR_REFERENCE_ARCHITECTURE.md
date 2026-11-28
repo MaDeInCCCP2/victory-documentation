@@ -129,7 +129,7 @@ The physical-page authority is the canonical state. No descriptor, texture, comm
 
 ### 6.1 ABI surface
 
-**[Xbox fact]** D3D12.X is similar to PC D3D12 but not identical: PresentX rather than a DXGI swapchain, frame-event scheduling APIs, different heap/display flags, different command-queue thread-safety assumptions, modified resource flags/alignment rules, no COPY list type, retail validation differences, and explicit title responsibility for fence-protected destruction. Evidence: `...\features\graphics\d3d12x\d3d12x-differences-from-pc.md`, `...\features\graphics\directx\frame-scheduling-and-presentation.md`.
+**[Xbox fact]** D3D12.X is similar to PC D3D12 but not identical: PresentX rather than a DXGI swapchain, frame-event scheduling APIs, different heap/display flags, different command-queue thread-safety assumptions, modified resource flags/alignment rules, no COPY list type, retail validation differences, and explicit title responsibility for fence-protected destruction. Evidence: `...\features\graphics\d3d12x\the D3D12.X delta documentation`, `...\features\graphics\directx\the frame-scheduling documentation`.
 
 **[Design]** Keep ABI emulation separate from translation policy:
 
@@ -157,7 +157,7 @@ This separation prevents host implementation details from leaking into title-vis
 
 ### 7.1 Input format
 
-**[Xbox fact]** Xbox shader compilation uses a DXC frontend plus closed Xbox backend. Runtime containers may include DXIL/Xbox metadata and compressed hardware-stage microcode. Evidence: `...\tools\tools-console\shadercompiler\` and `dxc-xbox-defines.md`.
+**[Xbox fact]** Xbox shader compilation uses a DXC frontend plus closed Xbox backend. Runtime containers may include DXIL/Xbox metadata and compressed hardware-stage microcode. Evidence: `...\tools\tools-console\shadercompiler\` and the Xbox compiler-define documentation.
 
 ### 7.2 Translation pipeline
 
@@ -224,7 +224,7 @@ Never silently drop non-zero planes or invisible descriptor uses in a correctnes
 
 ### 10.1 Queue semantics
 
-**[Xbox fact]** Scarlett exposes one title graphics queue and multiple compute pipes/hardware queues, but title-visible API behavior is the contract. Enhanced barriers and synchronization have console-specific deviations. Evidence: `...\features\graphics\overviews\gpu-synchronization-scarlett.md`, `...\features\graphics\overviews\gpu-overview.md`.
+**[Xbox fact]** Scarlett exposes one title graphics queue and multiple compute pipes/hardware queues, but title-visible API behavior is the contract. Enhanced barriers and synchronization have console-specific deviations. Evidence: `...\features\graphics\overviews\the GPU synchronization documentation`, `...\features\graphics\overviews\the GPU architecture documentation`.
 
 ### 10.2 Fences
 
@@ -232,7 +232,7 @@ Never silently drop non-zero planes or invisible descriptor uses in a correctnes
 
 ### 10.3 Presentation and frame scheduling
 
-**[Xbox fact]** PresentX and frame scheduling APIs are console-specific; presentation is not just DXGI swapchain presentation. Evidence: `...\features\graphics\directx\frame-scheduling-and-presentation.md`.
+**[Xbox fact]** PresentX and frame scheduling APIs are console-specific; presentation is not just DXGI swapchain presentation. Evidence: `...\features\graphics\directx\the frame-scheduling documentation`.
 
 **[Design]** Implement presentation as a pipeline stage:
 
