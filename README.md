@@ -4,6 +4,7 @@ This repository contains self-contained technical documentation for implementing
 
 The documents are organized by subsystem:
 
+- [Cross-domain Reading Order](00-overview/READING_ORDER.md)
 - [GPU, D3D12.X, Memory, and Textures](01-gpu-d3d12x/INDEX.md)
 - [Shader Compilation, RDNA2 ISA, and Translation](02-shaders/INDEX.md)
 - [Xbox Ray Tracing, XDXR, and BVH](03-raytracing/INDEX.md)
@@ -19,7 +20,7 @@ The documents are written as implementation-oriented technical summaries. They d
 
 ## Reading order
 
-1. Start with `08-emulator-design/EMULATOR_REFERENCE_ARCHITECTURE.md` for the overall design.
+1. Start with `00-overview/READING_ORDER.md`, then use `08-emulator-design/EMULATOR_REFERENCE_ARCHITECTURE.md` for the overall design.
 2. Read `08-emulator-design/CORRECTNESS_INVARIANTS.md` before implementing memory, descriptor, fence, or shader translation logic.
 3. Use `01-gpu-d3d12x` for graphics and memory behavior.
 4. Use `02-shaders` before implementing shader decoding or translation.
