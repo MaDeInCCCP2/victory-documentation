@@ -25,7 +25,7 @@ With SMT enabled:
 <T-T-T-T-T-T-T-T> <T-T-T-T-T-T-X-X>
 ```
 
-In these diagrams `T` is title-visible and `X` is the reserved physical core. Angle brackets separate clusters. The important consequence is not the exact notation but the ordering rule: logical processors are grouped so that the title can distinguish same-core SMT siblings, same-cluster cores, and cross-cluster cores. Non-title OS work is concentrated toward the end of the title-visible core range rather than spread randomly through the game cores.
+In these diagrams each letter denotes one logical-processor position. `T` is title-visible; the pair of `X` positions in the SMT diagram denotes the two logical processors of the reserved physical core. Angle brackets separate clusters. The important consequence is not the exact notation but the ordering rule: logical processors are grouped so that the title can distinguish same-core SMT siblings, same-cluster cores, and cross-cluster cores. Non-title OS work is concentrated toward the end of the system-visible logical-processor range rather than spread randomly through the game cores.
 
 On Xbox Series X|S the seventh title physical core is effectively dedicated to title use, unlike prior-generation arrangements in which system and title work could be more interleaved. This makes heavy use of seven worker lanes practical, but it does not make cross-cluster communication cheap.
 

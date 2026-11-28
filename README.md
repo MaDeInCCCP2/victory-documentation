@@ -1,10 +1,11 @@
 # Xbox Series X|S Emulator Development Documentation
 
-This repository contains self-contained technical documentation for implementing an Xbox Series X|S compatibility layer or emulator.
+This repository contains self-contained architectural and validation documentation for implementing an Xbox Series X|S compatibility layer or emulator. It is not yet a complete bit-level ABI/ISA/format specification; mandatory proprietary or unresolved formats are explicitly marked as gaps.
 
 The documents are organized by subsystem:
 
 - [Cross-domain Reading Order](00-overview/READING_ORDER.md)
+- [Gap Register](99-gaps/GAP_REGISTER.md)
 - [GPU, D3D12.X, Memory, and Textures](01-gpu-d3d12x/INDEX.md)
 - [Shader Compilation, RDNA2 ISA, and Translation](02-shaders/INDEX.md)
 - [Xbox Ray Tracing, XDXR, and BVH](03-raytracing/INDEX.md)

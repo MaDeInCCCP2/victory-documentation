@@ -2,7 +2,7 @@
 
 ## 1. Swizzle modes — the 32-mode system
 
-Scarlett tiling is **completely different** from Xbox One tile modes — other than linear, no shared patterns exist . Each resource selects one of 32 modes encoded as `XG_SWIZZLE_MODE` (xg_xs reference). Name anatomy: `{BLOCK}_{MICROTILE}[_{PIPEXOR}]`:
+Scarlett tiling is **completely different** from Xbox One tile modes — other than linear, no shared patterns exist. Each resource selects one of 32 modes encoded as `XG_SWIZZLE_MODE` (xg_xs reference). Name anatomy: `{BLOCK}_{MICROTILE}[_{PIPEXOR}]`:
 
 1. **Block size**: `LINEAR`, `256B`, `4KB`, `64KB`, or `VAR` (variable: 512 KB on Anaconda, 128 KB on Lockhart; VAR modes exist in the enum but are marked **"not yet supported"** in the xg_xs reference and are not driver-selected). Block size is in **bytes**, not texels — bigger texel formats mean fewer texels per block (inversion of the Xbox One 8×8-element rule).
 2. **Microtiling pattern**: `S` (D3D12-standard-style), `D` (native Scarlett), `Z` (depth-optimized), `R` (rendertarget-optimized). S and D identical for some element sizes. Patterns differ between 2D and 3D textures and per element size.
@@ -24,7 +24,7 @@ Driver selection evolves: October 2023 GDK changed non-RT 3D textures from `SW_6
 
 ## 2. Mipmap memory layout (reversed order!)
 
-Scarlett-specific layout rules :
+Scarlett-specific layout rules:
 
 - **Mip levels are stored smallest-first**: the mip tail (all mips smaller than one block, packed together, 256 B-aligned) sits at **offset 0**, followed by progressively larger mips; mip 0 is at the *highest* offset. Opposite of Xbox One-era intuition and of PC tiled-layout intuition.
 - Block-mode padding: each mip level's width/height/depth is padded to the block dimensions for its swizzle mode, so mip offsets are block-aligned. BC formats: one "texel element" = one 4×4 compression block.
@@ -85,7 +85,7 @@ the color/depth compression documentation + the CMask decoding documentation:
 
 the GPU architecture documentation + HiZDecode/HiStencil GDK samples:
 
-- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Uses variant/union layouts rather than one simultaneous flat field set: z-only forms carry zMask plus zMin/zMax-style range data; z+stencil forms reuse bits for stencil pretest state and stencil-memory format; VRS forms reuse additional bits for shading-rate data — Figures 5–8 of the GPU architecture documentation.
+- **32 bits per 8×8 pixel tile**, stored in a separate HTile plane (see XG plane usages). Uses variant/union layouts rather than one simultaneous flat field set: z-only forms carry zMask plus zMin/zMax-style range data; z+stencil forms reuse bits for stencil pretest state and stencil-memory format; VRS forms alias/repurpose bits otherwise used for stencil or depth range state — Figures 5–8 of the GPU architecture documentation.
 - zMask: 0 = clear-uninitialized; 1–8/9–14 = N compressed Z planes (non-linear mapping: 9→10, 10→11, 11→13, 12→14 planes); 13 = 15 planes *or* expanded-and-clear; 14 = 16 planes; 15 = fully expanded. sMem: 0 clear / 1 single-value / 2 expanded-clear / 3 expanded.
 - Enabling texture compatibility on depth shrinks worst-case depth-plane storage 16→4 planes; simple geometry (shadow maps) often fits in fewer.
 - Depth-plane data itself is the compressed Z storage referenced by zMask; decoding is documented by the HiZDecode sample (the samples are the normative reference — gap: exact plane packing is sample-source-only, not in markdown docs).

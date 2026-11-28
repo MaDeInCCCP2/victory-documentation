@@ -437,7 +437,7 @@ reproduce in validated builds.
 
 Each scenario is a candidate emulator conformance test: does the emulator survive,
 detect, and correctly report the same fault class? See
-`REGRESSION_TEST_STRATEGY.md` §fault-injection.
+`REGRESSION_TEST_STRATEGY.md` §12.
 
 ---
 

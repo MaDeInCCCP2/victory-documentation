@@ -205,7 +205,7 @@ From the August 2023 deck and reference docs:
 ---
 
 
-## 12. Unresolved gaps
+## 11. Unresolved gaps
 
 1. **[G]** Exact canonical layout of dehydrated blobs beyond the conceptual description.
 2. **[G]** Apex-point-map memory format.

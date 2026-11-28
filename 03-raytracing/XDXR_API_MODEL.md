@@ -228,23 +228,8 @@ The second cannot be executed on a host GPU. The first is what must be reconstru
 
 ---
 
-## 7. Sample evidence relevant to the API model
 
-[S] `DXRTriangle` is a minimal DXR 1.0-style pipeline sample: global root signature, raytracing library, state object, SBT, acceleration structures, and `DispatchRays`.
-
-[S] `DXRSimpleLighting` contains both conventional DXR and inline variants, useful for comparing structure and shader organization.
-
-[S] `DXRProceduralGeo` demonstrates inline traversal and procedural primitive handling; it includes `XDXRStandaloneTraverseHT.hlsli` for coherent traversal.
-
-[S] `DXRContent` uses inline traversal in compute for content/performance experiments, including iteration-count heatmaps and shadows.
-
-[S] `OfflineRT` demonstrates runtime DXIL RTPSOs, offline collections, fully serialized RTPSOs, offline BVH builds, canonical BVH input, and BVH serialization/deserialization.
-
-These samples prove API shape and intended usage. They are not evidence that their exact binary layout or shaders can be reused outside the matching GDK/runtime.
-
----
-
-## 8. Emulator architectural implications
+## 7. Emulator architectural implications
 
 [I] A robust emulator should model these as distinct objects:
 
@@ -261,7 +246,7 @@ These samples prove API shape and intended usage. They are not evidence that the
 
 ---
 
-## 9. Unresolved gaps
+## 8. Unresolved gaps
 
 - **[G]** Exact stable binary layout and calling convention of scheduler-linked RTPSOs; intentionally version-sensitive.
 - **[G]** Exact meaning and serialization format of all shader identifiers.

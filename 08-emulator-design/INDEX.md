@@ -4,7 +4,7 @@ This index covers the documents in this directory.
 
 - [Correctness Invariants](CORRECTNESS_INVARIANTS.md)
 - [Emulator Reference Architecture](EMULATOR_REFERENCE_ARCHITECTURE.md)
-- [Host Nvidia Mapping](HOST_NVIDIA_MAPPING.md)
+- [Host NVIDIA Mapping](HOST_NVIDIA_MAPPING.md)
 - [Implementation Checklist](IMPLEMENTATION_CHECKLIST.md)
 - [Performance Model](PERFORMANCE_MODEL.md)
 - [Risk Register](RISK_REGISTER.md)

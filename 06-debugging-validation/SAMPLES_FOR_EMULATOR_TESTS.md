@@ -34,7 +34,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 2. GPU and presentation behaviors
 
-## 2.1 Static triangle bring-up — P0 [I]
+### 2.1 Static triangle bring-up — P0 [I]
 
 **Inspired behavior:** a static vertex buffer is created, a graphics pipeline is built, one draw writes a triangle, and the result is presented.
 
@@ -44,7 +44,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Why it matters:** this exercises object creation, root state, command recording, submission, render-target state transitions, and presentation without hiding failure behind complex content.
 
-## 2.2 Textured quad and sampler state — P0 [I]
+### 2.2 Textured quad and sampler state — P0 [I]
 
 **Inspired behavior:** a textured quad demonstrates resource creation, upload, shader-resource binding, sampler selection, and filtered sampling.
 
@@ -52,7 +52,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** sampled output matches a software reference within an explicitly stated tolerance; edge behavior follows sampler mode; mip selection is deterministic; upload is complete before first sample; no stale previous-frame data appears.
 
-## 2.3 Compute on graphics and asynchronous compute queues — P0 [I]
+### 2.3 Compute on graphics and asynchronous compute queues — P0 [I]
 
 **Inspired behavior:** a Mandelbrot-style compute workload updates a texture from both graphics-queue and compute-queue submissions.
 
@@ -60,7 +60,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** independent work may overlap, but all writes are complete before the consumer; same-queue order is deterministic; cross-queue unordered overlap is not treated as ordered; fence waits gate visibility rather than merely sleeping for a fixed time.
 
-## 2.4 Dynamic resource indexing — P1 [I]
+### 2.4 Dynamic resource indexing — P1 [I]
 
 **Inspired behavior:** shader-model dynamic resources access `ResourceDescriptorHeap[]` and `SamplerDescriptorHeap[]` directly.
 
@@ -68,7 +68,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** the index used by shader logic selects the same resource on the host; updates to heap slots before a draw affect that draw; later overwrites do not retroactively affect earlier completed draws; unsupported or invalid indices fail observably in validation mode.
 
-## 2.5 Instancing and input assembly — P0 [I]
+### 2.5 Instancing and input assembly — P0 [I]
 
 **Inspired behavior:** instanced rendering draws repeated geometry with per-instance data.
 
@@ -76,7 +76,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** instance IDs, vertex IDs, offsets, and input rates are stable; one misconfigured rate does not shift every subsequent vertex; draw arguments remain within buffer bounds.
 
-## 2.6 MSAA modes, sample visualization, and resolve — P1 [I/R]
+### 2.6 MSAA modes, sample visualization, and resolve — P1 [I/R]
 
 **Inspired behavior:** aliased geometry is rendered under multiple MSAA modes with zoomed views of resolved colors, nearest samples, a selected sample, and all samples.
 
@@ -84,7 +84,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** sample count and positions match the selected mode; coverage affects only covered samples; resolve uses the correct color/depth semantics; no cross-sample leakage occurs. Exact sample positions and compression interactions may require reference-hardware captures.
 
-## 2.7 Mesh-shader minimal pipeline — P1 [I]
+### 2.7 Mesh-shader minimal pipeline — P1 [I]
 
 **Inspired behavior:** a minimal mesh-shader pipeline replaces the traditional input-assembler path.
 
@@ -92,7 +92,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** output primitive/vertex ordering is deterministic; threadgroup limits are enforced; payload data arrives intact; empty groups produce no work; no input-assembler behavior is accidentally assumed.
 
-## 2.8 Amplification culling of meshlets — P2 [I]
+### 2.8 Amplification culling of meshlets — P2 [I]
 
 **Inspired behavior:** an amplification shader uses meshlet metadata to decide how many mesh-shader groups to launch and passes a payload.
 
@@ -100,7 +100,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** invisible meshlets produce no downstream work; each launched child receives the intended payload; launch counts cannot exceed declared limits; ordering assumptions are explicit rather than accidental.
 
-## 2.9 ExecuteIndirect direct and GPU-generated arguments — P0/P1 [I]
+### 2.9 ExecuteIndirect direct and GPU-generated arguments — P0/P1 [I]
 
 **Inspired behavior:** many mesh instances are drawn either by individual direct draws or one indirect call; GPU compute can cull instances and compact the indirect argument buffer.
 
@@ -108,7 +108,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** visible output and draw count match the argument buffer; GPU-generated compaction is complete before execution; zero-count commands are legal no-ops; argument memory remains live through completion; corrupted arguments are detected by emulator validation before they create unbounded work.
 
-## 2.10 Indirect signatures with state-changing commands — P1 [I]
+### 2.10 Indirect signatures with state-changing commands — P1 [I]
 
 **Inspired behavior:** indirect execution is not limited to draws; command signatures can include shader-resource constants and other command types.
 
@@ -116,7 +116,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** records stride correctly; state-changing commands apply at the correct command boundary; unsupported signature combinations are rejected or faithfully emulated, never partially executed.
 
-## 2.11 Rasterizer-order views and order-independent transparency — P2 [I/R]
+### 2.11 Rasterizer-order views and order-independent transparency — P2 [I/R]
 
 **Inspired behavior:** raster-order views implement order-independent transparency and are compared with atomic-based blending and sorted alpha blending.
 
@@ -124,7 +124,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** ROV critical sections preserve fragment ordering where required; atomic fallback results are consistent; host emulation that serializes more strongly must not change final color. Exact performance characteristics require host measurement, not Xbox assumptions.
 
-## 2.12 Variable-rate shading — P2 [I/R]
+### 2.12 Variable-rate shading — P2 [I/R]
 
 **Inspired behavior:** a screen-space shading-rate image reduces invocation rate for expensive pixels and visualizes rate assignment.
 
@@ -132,7 +132,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** one invocation writes the correct region of influence; rate transitions occur at documented tile granularity; visual output matches a reference model. Hardware-specific tile sizes and rate support need per-host capability detection.
 
-## 2.13 Pixel binning and coherence-sensitive compute — P2 [I]
+### 2.13 Pixel binning and coherence-sensitive compute — P2 [I]
 
 **Inspired behavior:** pixels are sorted by IDs so later compute waves process coherent pixel groups.
 
@@ -140,7 +140,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** every input pixel appears exactly once in output; counts sum exactly; local mode never crosses macro-tile boundaries; atomics and wave reductions produce deterministic counts regardless of scheduling.
 
-## 2.14 Pipelined postprocess across frames — P1 [I]
+### 2.14 Pipelined postprocess across frames — P1 [I]
 
 **Inspired behavior:** postprocess for one frame overlaps geometry work for the next frame, with present issued from asynchronous compute.
 
@@ -148,7 +148,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** overlap is permitted only across truly independent resources; fences carry frame identity correctly; no frame token or present is consumed before its dependencies; disabling overlap does not alter final pixel output.
 
-## 2.15 Frame pacing, frame periods, and statistics — P0/P1 [I]
+### 2.15 Frame pacing, frame periods, and statistics — P0/P1 [I]
 
 **Inspired behavior:** configurable CPU/GPU workloads show how update, render, graphics, compute, buffer count, frame period, and event offset affect presentation margin.
 
@@ -156,7 +156,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** frame events are monotonic; tokens flow from wait to submission to present; statistics are keyed to the correct frame; old tokens become invalid across lifecycle or mode changes; no hidden unbounded runahead occurs.
 
-## 2.16 Multiple refresh rates and display-plane behavior — P1 [I/R]
+### 2.16 Multiple refresh rates and display-plane behavior — P1 [I/R]
 
 **Inspired behavior:** refresh-rate selection demonstrates 30/40/60/120 Hz output, HDR/refresh preference, and hardware compositing concepts.
 
@@ -164,7 +164,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** omitted planes become transparent for that present; plane ordering and color conversion are deterministic; frames display in submission order per plane. Exact scanout, HDMI mode, VRR, and hardware LUT behavior require reference hardware.
 
-## 2.17 Dynamic resolution feedback loop — P1 [I]
+### 2.17 Dynamic resolution feedback loop — P1 [I]
 
 **Inspired behavior:** resolution is modulated in response to recent performance to maintain frame rate.
 
@@ -172,7 +172,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** resolution changes occur only at frame boundaries or documented safe points; dependent render targets and descriptors are consistent; statistics used for feedback are correctly frame-aligned.
 
-## 2.18 GPU hang negative scenarios — P0 [I/R]
+### 2.18 GPU hang negative scenarios — P0 [I/R]
 
 **Inspired behavior:** a hang testbed demonstrates infinite shader loops, circular fences, unsignaled fences, invalid descriptors, corrupt command buffers, huge direct/indirect workloads, missing scratch, root-signature mismatch, unpaired barriers, memory violations, and a benign false-positive workload.
 
@@ -184,7 +184,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 3. Memory, paging, and synchronization behaviors
 
-## 3.1 Fixed, read-only, shared, and bank-switched memory — P0 [I]
+### 3.1 Fixed, read-only, shared, and bank-switched memory — P0 [I]
 
 **Inspired behavior:** memory-bank examples allocate at fixed addresses, change protection, rotate banks, and create multiple virtual banks sharing one physical backing location.
 
@@ -192,7 +192,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** aliases observe the same bytes subject to protection; unmapping one alias does not invalidate the other; replacing a mapping does not confuse the physical-page owner; protection faults occur at the correct access time.
 
-## 3.2 Reserved-range substitution — P0 [I]
+### 3.2 Reserved-range substitution — P0 [I]
 
 **Inspired behavior:** a virtual range is reserved ahead of time and later replaced with committed memory having specific graphics accessibility, cache attributes, and page size.
 
@@ -200,7 +200,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** exact replacement succeeds; incompatible partial or overlapping replacement fails; graphics-capable reservations occupy GPU-addressable space; final protection/cache state is the replacement state, not stale reservation metadata.
 
-## 3.3 Memory statistics and pressure — P0 [I]
+### 3.3 Memory statistics and pressure — P0 [I]
 
 **Inspired behavior:** working-set snapshots are taken before and after operations to measure component memory use.
 
@@ -208,7 +208,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** successful allocations decrease the correct budget; failed allocations do not; destruction returns budget after real dependency retirement; fragmentation can fail contiguous large-page allocation even when total free bytes are sufficient.
 
-## 3.4 Low-memory descriptor/PSO placement — P0 [I]
+### 3.4 Low-memory descriptor/PSO placement — P0 [I]
 
 **Inspired behavior:** console graphics systems require some shader-visible metadata in low 32-bit-addressable memory.
 
@@ -216,7 +216,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** low-region allocations are inside the required range; exhaustion is reported; descriptors never encode truncated addresses; moving or remapping such memory invalidates dependent objects correctly.
 
-## 3.5 XG-memory-style transient aliasing — P1 [I]
+### 3.5 XG-memory-style transient aliasing — P1 [I]
 
 **Inspired behavior:** legacy memory helpers reuse physical pages among temporary resources within a frame and relinquish mappings for reuse.
 
@@ -224,7 +224,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** reuse is legal only after dependency retirement; undefined initial contents are not assumed zero; aliasing barriers produce correct visibility; resource identity is not merely a virtual address.
 
-## 3.6 GPU-timeline page remapping — P0/P1 [I/R]
+### 3.6 GPU-timeline page remapping — P0/P1 [I/R]
 
 **Inspired behavior:** partially resident textures and dynamic resources use GPU-timeline copying of page mappings, including incrementing pages, repeated constant pages, null pages, and skipped ranges.
 
@@ -232,7 +232,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** map/repeat/unmap/skip behavior is exact; destination offsets advance correctly; TLB/dirty consumers are invalidated before later sampling; source pool lifetime violations are diagnosed. Exact pipeline flush cost and TLB behavior are hardware-specific.
 
-## 3.7 Write-combined and cacheability transitions — P1 [I/R]
+### 3.7 Write-combined and cacheability transitions — P1 [I/R]
 
 **Inspired behavior:** graphics memory can be write-combined, cached, coherent, or GPU-uncached, and conversion is expensive.
 
@@ -240,7 +240,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** correct bytes are visible at the synchronization point; ordering does not depend on speculative host caching; conversion has an explicit synchronization/cost marker; partial-write performance warnings do not alter correctness.
 
-## 3.8 Cross-engine fences — P0 [I]
+### 3.8 Cross-engine fences — P0 [I]
 
 **Inspired behavior:** synchronization examples use graphics, compute, and copy/DMA engines with fences to establish producer/consumer ordering.
 
@@ -248,7 +248,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** fence signal implies completion of ordered memory effects; wait never passes early; unrelated queues are not serialized accidentally; wait timeout and already-completed paths behave consistently.
 
-## 3.9 Fence memory locations and custom synchronization — P0 [I]
+### 3.9 Fence memory locations and custom synchronization — P0 [I]
 
 **Inspired behavior:** titles may write synchronization values directly to memory and register custom fence locations for diagnostics.
 
@@ -256,7 +256,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** value publication is atomic at the required width; wait behavior matches equality/mask semantics; never-signaled waits do not corrupt the emulator scheduler; diagnostic output reports address, expected value, mask, current value, and object/custom name when available.
 
-## 3.10 CPU/GPU command-memory visibility — P0 [I/R]
+### 3.10 CPU/GPU command-memory visibility — P0 [I/R]
 
 **Inspired behavior:** command memory can be written while execution is being prepared or even before close/kickoff; writing while the GPU consumes it is a known hang/corruption pattern.
 
@@ -264,7 +264,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** legal pre-submission writes are visible exactly once; illegal concurrent mutation is detected in strict mode or reproduces a controlled fault in faithful mode; the emulator never reads beyond the intended command stream because of stale length/cache state.
 
-## 3.11 Enhanced barrier semantics — P0/P1 [I]
+### 3.11 Enhanced barrier semantics — P0/P1 [I]
 
 **Inspired behavior:** modern titles use sync/access/layout as separate axes rather than a single monolithic resource state.
 
@@ -272,7 +272,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** dependent reads see complete writes; missing barriers are diagnosed; discard makes previous contents unavailable to logical consumers; compression/layout transitions happen at the correct point; host implementation may serialize more but must not expose stale data.
 
-## 3.12 No implicit submission-boundary synchronization — P0 [I]
+### 3.12 No implicit submission-boundary synchronization — P0 [I]
 
 **Inspired behavior:** console behavior does not provide the same implicit cross-command-list access guarantees that some desktop assumptions imply.
 
@@ -284,7 +284,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 4. Shader and control-flow behaviors
 
-## 4.1 Shader compilation artifacts and reflection — P0 [I]
+### 4.1 Shader compilation artifacts and reflection — P0 [I]
 
 **Inspired behavior:** shader compilation examples contrast compiler interfaces, embedded/external symbols, hash-derived debug filenames, reflection data, and root signatures.
 
@@ -292,7 +292,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** unknown sections never crash the parser; reflection is metadata rather than final machine ABI; hash/debug identity is preserved; missing reflection is a distinct state from empty reflection; malformed offsets are rejected safely.
 
-## 4.2 Compute append/consume particle simulation — P1 [I]
+### 4.2 Compute append/consume particle simulation — P1 [I]
 
 **Inspired behavior:** compute shaders and append buffers implement a particle simulation rendered efficiently.
 
@@ -300,7 +300,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** every append has one unique slot; counter wrap/overflow behavior is explicit; no particles vanish or duplicate under contention; barriers between simulation and render are correct.
 
-## 4.3 Histogram with LDS and atomics — P1 [I]
+### 4.3 Histogram with LDS and atomics — P1 [I]
 
 **Inspired behavior:** an optimized histogram uses groupshared accumulation before global reduction.
 
@@ -308,7 +308,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** bin counts sum exactly to pixel count; LDS initialization and barriers are correct; global atomics happen once per group/bin as designed; wave size does not change results.
 
-## 4.4 Single-pass and multi-pass mip generation — P1 [I]
+### 4.4 Single-pass and multi-pass mip generation — P1 [I]
 
 **Inspired behavior:** one implementation generates mips across passes without heavy groupshared use; another uses groupshared memory and wave intrinsics for a single-pass reduction.
 
@@ -316,7 +316,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** boundary samples are clamped/handled as specified; groupshared reuse is barrier-safe; wave reductions include exactly the active lanes; no uninitialized groupshared data leaks into edge mips.
 
-## 4.5 Wave width reporting and ballots — P0 [I/R]
+### 4.5 Wave width reporting and ballots — P0 [I/R]
 
 **Inspired behavior:** mesh and compute samples discuss waves as fixed-size execution units; console shaders can use wave32 or wave64.
 
@@ -324,7 +324,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** wave width is the guest width, not the host width; lane numbering is logical and stable; inactive lanes do not contribute; bits beyond the wave width are zero or ignored as specified; wave64 emulation combines halves correctly. Exact hardware masks require reference comparison for edge cases.
 
-## 4.6 Wave reductions, first lane, and cross-half permutes — P0 [I/R]
+### 4.6 Wave reductions, first lane, and cross-half permutes — P0 [I/R]
 
 **Inspired behavior:** performance samples rely on wave intrinsics for reductions, compaction, and packing.
 
@@ -332,7 +332,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** reductions include only participating active lanes; first-lane selection uses the lowest active logical lane; half-local permutes do not cross halves unless documented as full-wave operations; duplicate/collision behavior is exact or explicitly rejected as unsupported.
 
-## 4.7 Divergent control flow and barriers — P0 [I/R]
+### 4.7 Divergent control flow and barriers — P0 [I/R]
 
 **Inspired behavior:** wave utilization and occupancy samples depend on divergence behavior, even when they do not expose it directly.
 
@@ -340,7 +340,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** side effects occur only under the correct active lane mask; reconvergence matches semantics; threadgroup barriers synchronize memory and execution; no host deadlock is introduced by translation; unsupported patterns are rejected instead of transformed unsafely.
 
-## 4.8 Pixel quads, helper lanes, and derivatives — P0/P1 [I/R]
+### 4.8 Pixel quads, helper lanes, and derivatives — P0/P1 [I/R]
 
 **Inspired behavior:** graphics samples implicitly depend on derivatives for texture sampling, edge detection, and postprocessing.
 
@@ -348,7 +348,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** derivatives are quad-local; helper lanes contribute to derivatives but not visible output; lane order within quads is correct; derivative values do not cross unrelated quads.
 
-## 4.9 Numeric exception behavior — P0 [I/R]
+### 4.9 Numeric exception behavior — P0 [I/R]
 
 **Inspired behavior:** shader debugging examples use floating divide-by-zero and other numeric exceptions to demonstrate live exception detection.
 
@@ -356,7 +356,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** default masked behavior follows the guest ISA contract; strict/debug mode can trap or log exceptions; host fast-math must not remove NaN checks or reassociate arithmetic; any approximation is documented. Exact transcendental and edge behavior requires hardware goldens.
 
-## 4.10 Meshlet packing and wave utilization — P2 [I]
+### 4.10 Meshlet packing and wave utilization — P2 [I]
 
 **Inspired behavior:** instancing packs several partially filled meshlets into one threadgroup to avoid dead lanes.
 
@@ -368,7 +368,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 5. Texture layout, compression, and streaming behaviors
 
-## 5.1 Swizzled texture upload and mip tails — P0 [I/R]
+### 5.1 Swizzled texture upload and mip tails — P0 [I/R]
 
 **Inspired behavior:** texture-layout documentation and compression samples rely on console-specific tiling, mip-tail packing, and swizzle selection.
 
@@ -376,7 +376,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** detiled output is bit-exact against the layout oracle; mip order and array-slice order are correct; metadata planes are skipped or interpreted correctly; unknown modes fail loudly. Exact bit interleaving for some modes requires reverse-engineered or hardware-validated constants.
 
-## 5.2 Fast-block BC compression comparison — P2 [I]
+### 5.2 Fast-block BC compression comparison — P2 [I]
 
 **Inspired behavior:** runtime BC1/BC3/BC5 compression is compared with offline compression.
 
@@ -384,7 +384,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** output is deterministic; endpoint/index encoding follows BC format rules; quality differences are measurable. The emulator itself need not implement title content tooling unless it executes such title code.
 
-## 5.3 Hardware texture decompression path — P1 [R/I]
+### 5.3 Hardware texture decompression path — P1 [I/R]
 
 **Inspired behavior:** compressed texture data is decoded by the console memory-decompression hardware and may be swizzled during decompression.
 
@@ -392,7 +392,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** compressed-source alignment, destination size, intermediate size, output swizzle mode, and error behavior are exact. BCPack bitstreams require legitimate reference vectors or hardware comparison; do not invent compatibility from visual similarity.
 
-## 5.4 Texture shuffling for compression ratio — P2 [I]
+### 5.4 Texture shuffling for compression ratio — P2 [I]
 
 **Inspired behavior:** BC1/BC3/BC4/BC5 data is deinterleaved in specific ways before zlib compression, then unshuffled after decompression.
 
@@ -400,7 +400,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** byte permutation is exact; grouped/intermediate output is not confused with final texture output; visual inspection is not accepted as proof because plausible images can hide byte-order errors.
 
-## 5.5 Sampler feedback and min-mip streaming — P1 [I/R]
+### 5.5 Sampler feedback and min-mip streaming — P1 [I/R]
 
 **Inspired behavior:** sampler feedback records which mips/tiles are sampled; a streaming system uses that information plus DirectStorage to make texture tiles resident.
 
@@ -408,7 +408,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** feedback corresponds to actual sampled footprint; min-mip fallback behavior is correct when detailed tiles are absent; residency changes are atomic at defined boundaries; DirectStorage completion invalidates texture caches before use. Exact feedback-map granularity requires reference validation.
 
-## 5.6 CMask/HTile visible semantics — P2 [R/I]
+### 5.6 CMask/HTile visible semantics — P2 [I/R]
 
 **Inspired behavior:** samples decode color and depth compression metadata, prime hierarchical depth, and use compression metadata for optimization.
 
@@ -420,7 +420,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 6. Raytracing behaviors
 
-## 6.1 Minimal raytracing pipeline and SBT — P1 [I]
+### 6.1 Minimal raytracing pipeline and SBT — P1 [I]
 
 **Inspired behavior:** a minimal raytracing example creates a state object, acceleration structures, shader binding table, and dispatch.
 
@@ -428,7 +428,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** host SBT handles are freshly generated; guest local record data is preserved; table lifetime extends through dispatch completion; invalid IDs/addresses produce controlled emulator faults rather than wild host GPU behavior; zero dimension launches no rays.
 
-## 6.2 Global/local root arguments and inline comparison — P1 [I]
+### 6.2 Global/local root arguments and inline comparison — P1 [I]
 
 **Inspired behavior:** a lighting example uses global root arguments plus per-record local data and includes an inline-raytracing variant.
 
@@ -436,7 +436,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** local data applies only to the correct shader record; global state remains consistent; inline and pipeline paths agree within explicitly defined numeric tolerance; unsupported Xbox-specific extensions degrade to explicit diagnostics.
 
-## 6.3 Procedural geometry intersection — P1/P2 [I/R]
+### 6.3 Procedural geometry intersection — P1/P2 [I/R]
 
 **Inspired behavior:** procedural geometry demonstrates intersection shaders and triangle floor geometry.
 
@@ -444,7 +444,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** intersection shader invocation, hit distance, primitive identity, and any-hit/closest-hit flow are correct; procedural primitive flags unsupported by the guest platform are rejected; edge ties are deterministic or documented as implementation-dependent.
 
-## 6.4 Acceleration-structure build flags and sizes — P1 [I]
+### 6.4 Acceleration-structure build flags and sizes — P1 [I]
 
 **Inspired behavior:** a content experiment varies build flags and shows effects on traversal performance and acceleration-structure size.
 
@@ -452,7 +452,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** mismatched prebuild parameters fail validation; build inputs remain live; scratch is unique per concurrent build or correctly synchronized; compaction preserves geometry identity and hit results; illegal refit/update combinations fail cleanly.
 
-## 6.5 Batched BLAS/TLAS builds — P1 [I]
+### 6.5 Batched BLAS/TLAS builds — P1 [I]
 
 **Inspired behavior:** batched builds overlap many small acceleration-structure builds and can mix BLAS and TLAS work.
 
@@ -460,7 +460,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** all outputs are independent; ordering/fencing follows the batch contract; scratch overlap is detected; one invalid input does not silently corrupt unrelated outputs.
 
-## 6.6 Offline/serialized RT pipelines — P1/P2 [I/R]
+### 6.6 Offline/serialized RT pipelines — P1/P2 [I/R]
 
 **Inspired behavior:** offline tooling serializes raytracing pipeline state and acceleration structures to reduce runtime compilation and improve BVH quality.
 
@@ -468,7 +468,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** version mismatch is detected before use; inability to reconstruct semantic shader state is a compatibility error, not silent black screen; serialized host-opaque data is never executed directly as host machine code. Exact proprietary payload interpretation requires reference material and may remain unknown.
 
-## 6.7 Dehydration/rehydration — P2 [I/R]
+### 6.7 Dehydration/rehydration — P2 [I/R]
 
 **Inspired behavior:** compressed or dehydrated BVHs are rehydrated using original vertex/index data, sometimes in-place and sometimes in batches.
 
@@ -476,7 +476,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** output reflects the correct version of geometry; input residency is validated at command recording where required; in-place lifetime does not invalidate readers; rehydration is batched without data races. Exact dehydrated bit format requires reference data.
 
-## 6.8 BVH intrinsic traversal semantics — P1/P2 [R]
+### 6.8 BVH intrinsic traversal semantics — P1/P2 [R]
 
 **Inspired behavior:** a low-level sample demonstrates direct use of hardware BVH intersection instructions and software reference traversal concepts.
 
@@ -488,7 +488,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 7. Storage, DirectStorage, and package streaming behaviors
 
-## 7.1 Minimal DirectStorage load — P0 [I]
+### 7.1 Minimal DirectStorage load — P0 [I]
 
 **Inspired behavior:** initialize DirectStorage, open a file, enqueue one read, submit, and wait for completion.
 
@@ -496,7 +496,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** exact byte ranges land in destination; bytes outside destination are unchanged; completion occurs only after visibility; file close drains outstanding operations; no implicit completion exists before submit.
 
-## 7.2 Status-array batching — P0 [I]
+### 7.2 Status-array batching — P0 [I]
 
 **Inspired behavior:** batches of requests use status entries for CPU polling and error reporting.
 
@@ -504,7 +504,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** a status entry completes only after all prior queue entries; `E_PENDING` and final HRESULT semantics are correct; first-failure reporting and reset boundaries are exact; status entries consume queue slots.
 
-## 7.3 Fence and event notification — P0 [I]
+### 7.3 Fence and event notification — P0 [I]
 
 **Inspired behavior:** reads can signal an `ID3D12Fence` or set a waitable event.
 
@@ -512,7 +512,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** notification ordering is queue-position FIFO; fence values are monotonic; events signal only when their position is reached; notification failure does not rewrite storage read ordering.
 
-## 7.4 Multiple queue priorities — P1 [I/R]
+### 7.4 Multiple queue priorities — P1 [I/R]
 
 **Inspired behavior:** several queues run at low/normal/high/real-time priority.
 
@@ -520,7 +520,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** no cross-queue FIFO is implied; priority affects bandwidth distribution approximately as documented; real-time minimizes latency but does not reorder within the queue. Exact ratios are performance behavior and need host-specific calibration rather than exact console parity.
 
-## 7.5 Cancellation — P0/P1 [I]
+### 7.5 Cancellation — P0/P1 [I]
 
 **Inspired behavior:** cancellation uses tag masks to cancel pending requests.
 
@@ -528,7 +528,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** cancellation is best-effort and immediate; completion still occurs in FIFO position; cancellation is not an error; output is unusable/poisoned by contract; resources cannot be reused until completion visibility.
 
-## 7.6 In-memory and file-based decompression — P1 [I/R]
+### 7.6 In-memory and file-based decompression — P1 [I/R]
 
 **Inspired behavior:** zlib hardware decompression is demonstrated for file-sourced input and memory-sourced input; software decompression is the fallback elsewhere.
 
@@ -536,7 +536,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** valid streams are bit-exact; corrupt streams produce deterministic asynchronous errors; alignment and size rules are enforced; memory queues obey real-time requirements. Hardware-equivalent throughput is not required for correctness.
 
-## 7.7 Recommended streaming pattern — P1 [I]
+### 7.7 Recommended streaming pattern — P1 [I]
 
 **Inspired behavior:** maximum performance comes from reuse of queues, moderate-size reads, batched submission, and notifications grouped by asset readiness.
 
@@ -544,7 +544,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** semantic output identical in all modes; queue-slot accounting remains correct; notification overhead is measurable; no unbounded queue growth or memory use occurs.
 
-## 7.8 Intelligent Delivery and streaming installation — P1 [I]
+### 7.8 Intelligent Delivery and streaming installation — P1 [I]
 
 **Inspired behavior:** installation chunks are visualized as they download; features, recipes, tags, language chunks, and hardware-specific chunks select what installs.
 
@@ -552,7 +552,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** launch requires only launch set; absent nonlaunch files produce correct pending/unavailable status; activating a feature selects exactly its tagged chunks; removal does not remove shared chunks still needed; update chunks are unavailable while being replaced.
 
-## 7.9 Legacy streaming-install behavior — P1 [I]
+### 7.9 Legacy streaming-install behavior — P1 [I]
 
 **Inspired behavior:** older streaming samples expose launch-before-complete installation and progress monitoring.
 
@@ -564,7 +564,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 8. Lifecycle, users, and persistence behaviors
 
-## 8.1 PLM event ordering — P0 [I]
+### 8.1 PLM event ordering — P0 [I]
 
 **Inspired behavior:** a lifecycle sample logs timestamps, thread IDs, callback names, and state transitions while system experiences are entered and exited.
 
@@ -572,7 +572,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** transitions are ordered and globally consistent; callbacks occur once per transition; constrained is not suspended; no subsystem resumes before the central state permits it; termination can occur without complete cooperative cleanup.
 
-## 8.2 Suspend budget overrun — P0 [I]
+### 8.2 Suspend budget overrun — P0 [I]
 
 **Inspired behavior:** lifecycle guidance warns that excessive suspend work leads to termination.
 
@@ -580,7 +580,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** the emulator terminates or force-freezes the guest according to policy, emits a lifecycle-timeout artifact, and does not deadlock indefinitely.
 
-## 8.3 Graphics suspend/resume — P0 [I]
+### 8.3 Graphics suspend/resume — P0 [I]
 
 **Inspired behavior:** rendering must be quiesced, frame scheduling invalidated, and frame state re-established after resume.
 
@@ -588,7 +588,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** graphics calls during suspended state fail or are rejected predictably; pending presentation is flushed or invalidated; old frame tokens/statistics are invalid after resume; new frame intervals/events must be established before successful use.
 
-## 8.4 Time across suspension — P0 [I]
+### 8.4 Time across suspension — P0 [I]
 
 **Inspired behavior:** title-visible timestamp time excludes time spent suspended while wall time continues.
 
@@ -596,7 +596,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** simulation delta does not spike because of suspended time; wall-clock APIs still reflect real elapsed time where appropriate; frame pacing does not continue as though display frames occurred.
 
-## 8.5 Audio, network, input, and user invalidation — P0/P1 [I]
+### 8.5 Audio, network, input, and user invalidation — P0/P1 [I]
 
 **Inspired behavior:** lifecycle guidance requires endpoints, sockets, sessions, input focus, user pairing, and privileges to be revalidated after resume.
 
@@ -604,7 +604,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** stale objects fail cleanly; new objects are created only after reinitialization; input focus loss is visible; user/controller changes are not assumed static; no audio backlog or network replay explosion occurs.
 
-## 8.6 Save continuity and partial writes — P1 [I]
+### 8.6 Save continuity and partial writes — P1 [I]
 
 **Inspired behavior:** save samples exercise containers, blobs, file-based saves, local storage, and Win32 file I/O integration.
 
@@ -612,7 +612,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** committed state is atomic at the documented granularity; partial writes are detectable; providers are reacquired after resume; scratch storage is not treated as durable; corruption never silently overwrites the last good save.
 
-## 8.7 Quick Resume-style snapshot — P1 [I]
+### 8.7 Quick Resume-style snapshot — P1 [I]
 
 **Inspired behavior:** preserved title images can resume after long real-world intervals, but lifecycle-invalid objects still require reinitialization.
 
@@ -620,7 +620,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** memory content survives; frame/network/audio/input objects are revalidated; package/build/console identity mismatch invalidates restore or selects compatibility policy; host handles are recreated rather than serialized.
 
-## 8.8 Deep-link activation — P2 [I]
+### 8.8 Deep-link activation — P2 [I]
 
 **Inspired behavior:** protocol activation carries URI data directly into a specific game area.
 
@@ -632,7 +632,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 9. Input, audio, and networking behaviors
 
-## 9.1 Gamepad enumeration and timestamped readings — P0/P1 [I]
+### 9.1 Gamepad enumeration and timestamped readings — P0/P1 [I]
 
 **Inspired behavior:** input samples enumerate devices, detect connect/disconnect, expose multiple gamepads, buttons, triggers, sticks, motion sensors, vibration, haptics, polling, callbacks, device information, lighting, and timestamps.
 
@@ -640,7 +640,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** readings are immutable timestamped stream positions; disconnect is ordinary and deterministic; first-active-device fallback behaves as documented; stale objects fail; timestamps are monotonic within a device stream.
 
-## 9.2 Sequential input and keyboard/mouse — P1 [I]
+### 9.2 Sequential input and keyboard/mouse — P1 [I]
 
 **Inspired behavior:** samples demonstrate sequential input history, keyboard/mouse state, relative mouse control, and cursor clipping.
 
@@ -648,7 +648,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** sequential traversal never reorders events; focus loss stops normal foreground input; relative and absolute mouse modes are distinct; input is not unnecessarily quantized to frame boundaries.
 
-## 9.3 Dynamic Latency Input cadence — P2 [I/R]
+### 9.3 Dynamic Latency Input cadence — P2 [I/R]
 
 **Inspired behavior:** the platform predicts title input-read cadence and supplies fresh controller data shortly before reads.
 
@@ -656,7 +656,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** stable cadence improves freshness; inconsistent cadence disables prediction; cadence above supported range disables it; disabling is safe and visible. Exact wireless/controller behavior requires hardware.
 
-## 9.4 XAudio-style playback and streaming — P1 [I]
+### 9.4 XAudio-style playback and streaming — P1 [I]
 
 **Inspired behavior:** samples play a WAV file, stream a WAV file, use positional audio, and apply custom effects.
 
@@ -664,7 +664,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** sample positions are exact; streaming does not reuse a buffer before completion; loop/seek boundaries do not off-by-one; positional parameters are deterministic; underrun behavior is explicit rather than random noise.
 
-## 9.5 Spatial audio static and dynamic sources — P2 [I/R]
+### 9.5 Spatial audio static and dynamic sources — P2 [I/R]
 
 **Inspired behavior:** spatial-audio samples use a static bed plus moving dynamic objects with height channels.
 
@@ -672,7 +672,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** objects enter/leave the render pipeline deterministically; position updates occur at defined audio quantum boundaries; no stale dynamic object continues after destruction. Exact perceptual spatialization is host/hardware dependent and should not be a bit-exact compatibility gate.
 
-## 9.6 Hardware-offloaded DSP-style commands — P2 [I/R]
+### 9.6 Hardware-offloaded DSP-style commands — P2 [I/R]
 
 **Inspired behavior:** convolution reverb and FFT operations are submitted to an audio DSP offload API with aligned buffers and asynchronous completion.
 
@@ -680,7 +680,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** pointers meet alignment requirements or fail validation; completion occurs once per command; outstanding writes cannot target freed memory; disconnect drains or invalidates safely; response timing may aggregate but ordering remains defined. Exact DSP numeric output requires reference vectors.
 
-## 9.7 Network initialization ordering — P0/P1 [I]
+### 9.7 Network initialization ordering — P0/P1 [I]
 
 **Inspired behavior:** networking samples demonstrate waiting for platform network initialization before initializing HTTP, WebSocket, QUIC, sockets, security, or middleware.
 
@@ -688,7 +688,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** early use fails deterministically; callbacks fire on state transitions; initialization is required again after resume; no arbitrary timeout or crash occurs merely because startup is slow.
 
-## 9.8 HTTP, WebSocket, QUIC, and middleware lifecycle — P1 [I]
+### 9.8 HTTP, WebSocket, QUIC, and middleware lifecycle — P1 [I]
 
 **Inspired behavior:** simple HTTP/WebSocket samples, a QUIC echo example, and middleware-integration guidance emphasize correct startup, teardown on suspend, and reinitialization on resume.
 
@@ -696,7 +696,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** in-flight operations abort or complete according to lifecycle contract; no host network object is reused through a stale guest handle; errors propagate distinctly; teardown does not block the suspend budget.
 
-## 9.9 Multiplayer session scenarios — P2 [I/R]
+### 9.9 Multiplayer session scenarios — P2 [I/R]
 
 **Inspired behavior:** end-to-end multiplayer samples cover lobby/game sessions, invites, friends joining, matchmaking tickets, host migration, and gameplay state replication.
 
@@ -704,7 +704,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** session state transitions are atomic and observable; host migration selects a consistent member; invites carry durable context; matchmaking cancellation/timeout is deterministic. Full platform service behavior requires service emulation scope decisions and possibly reference traces.
 
-## 9.10 Local network discovery — P2 [I]
+### 9.10 Local network discovery — P2 [I]
 
 **Inspired behavior:** multicast DNS samples register, broadcast, discover, and resolve a local game service.
 
@@ -716,7 +716,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 ## 10. Crash, exception, and diagnostic behaviors
 
-## 10.1 SEH, vectored, C++, and unhandled-filter ordering — P0 [I]
+### 10.1 SEH, vectored, C++, and unhandled-filter ordering — P0 [I]
 
 **Inspired behavior:** a basic exception sample contrasts structured exceptions, vectored handlers, C++ exceptions, unhandled filters, and a recommended layered pattern.
 
@@ -724,7 +724,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** dispatch order is correct; frame filters receive guest context at the faulting instruction; C++ catching does not suppress SEH paths; unhandled filters chain; unsafe continuation does not silently infinite-loop without diagnostics.
 
-## 10.2 Helper-process crash dump — P0 [I]
+### 10.2 Helper-process crash dump — P0 [I]
 
 **Inspired behavior:** an advanced exception pattern creates shared memory and events early, signals a helper process on crash, writes a dump out-of-process, and then continues normal platform error reporting.
 
@@ -732,7 +732,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** crash-time path uses preallocated/simple mechanisms; helper writes host/guest context without executing guest code; failure of the helper does not prevent final crash reporting; repeated artifacts do not overwrite each other.
 
-## 10.3 Registered crash attachments — P0/P1 [I]
+### 10.3 Registered crash attachments — P0/P1 [I]
 
 **Inspired behavior:** titles register files or small memory regions early so they are included with crash reports; files must be flushed/closed before copy.
 
@@ -740,7 +740,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** early registration succeeds or fails according to contract; missing files at crash time are ignored; open-file behavior matches platform constraints; attachments are captured in crash bundle; PII/sensitive classification metadata is preserved if modeled.
 
-## 10.4 Crash during suspend/resume — P0 [I]
+### 10.4 Crash during suspend/resume — P0 [I]
 
 **Inspired behavior:** exception handling during lifecycle transitions must avoid expensive work because the lifecycle budget is limited.
 
@@ -748,7 +748,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** lifecycle state is recorded in artifact; expensive upload/dump work is suppressed or deferred according to policy; termination timeout still applies; resume never consumes stale pre-crash object state.
 
-## 10.5 Hardware data breakpoints — P2 [I/R]
+### 10.5 Hardware data breakpoints — P2 [I/R]
 
 **Inspired behavior:** data-breakpoint samples use a small number of per-thread hardware debug slots to detect memory reads/writes without normal execution overhead.
 
@@ -756,7 +756,7 @@ A test marked **[I]** still benefits from hardware comparison when available. Th
 
 **Expected semantics:** breakpoint identity is per-thread or system-wide according to the API contract; slot exhaustion fails cleanly; break state includes correct access type and guest PC. Exact host debug-register behavior need not match CPU hardware count if the emulator implements a virtual model.
 
-## 10.6 GPU and CPU crash artifacts — P0/P1 [I]
+### 10.6 GPU and CPU crash artifacts — P0/P1 [I]
 
 **Inspired behavior:** hang/crash samples produce artifacts containing enough information for postmortem classification.
 
@@ -776,7 +776,7 @@ Some older Xbox One-era samples demonstrate mechanisms that remain conceptually 
 | Dynamic resources and direct CPU writes into graphics-visible memory | Unified-memory visibility, dirty tracking, upload-heap assumptions invalid | P0 [I] |
 | Texture streaming with partially resident textures | GPU-timeline page remapping, mip/tile residency, feedback-driven streaming | P1 [I/R] |
 | Fast resource binding/fast semantics | Descriptor mutation, shader-visible heap writes, root binding correctness | P1 [I] |
-| Build-your-own command bundles | GPU-executable memory, command-buffer corruption classes, no-op packet embedding | P2 [R/I] |
+| Build-your-own command bundles | GPU-executable memory, command-buffer corruption classes, no-op packet embedding | P2 [I/R] |
 | Memory memcpy/cache experiments | Write-combined versus cached behavior, copy engine versus CPU copies | P1 [I/R] |
 | Legacy streaming install | launch-set and background chunk behavior | P1 [I] |
 
@@ -786,7 +786,7 @@ Do not reject a test merely because its originating sample targets an older cons
 
 ## 12. Recommended adoption order
 
-## Stage 1 — correctness kernel
+### Stage 1 — correctness kernel
 
 1. Static triangle, textured quad, compute on queues.
 2. Memory aliases/reserved ranges/statistics.
@@ -795,7 +795,7 @@ Do not reject a test merely because its originating sample targets an older cons
 5. DirectStorage minimal load, FIFO status, cancellation, error propagation.
 6. Lifecycle suspend/resume and exception dispatch.
 
-## Stage 2 — common engine features
+### Stage 2 — common engine features
 
 1. Dynamic resource indexing and descriptor overwrite ordering.
 2. ExecuteIndirect with GPU-generated arguments.
@@ -806,7 +806,7 @@ Do not reject a test merely because its originating sample targets an older cons
 7. Streaming installation and sampler-feedback-driven texture residency.
 8. Audio playback, network initialization, input device generations.
 
-## Stage 3 — specialized fidelity
+### Stage 3 — specialized fidelity
 
 1. MSAA/ROV/VRS/mesh amplification.
 2. Wave64 truth tables and numeric exception goldens.

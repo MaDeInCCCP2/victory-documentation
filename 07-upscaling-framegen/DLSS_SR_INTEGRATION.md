@@ -23,7 +23,7 @@ The Streamline markdown says the same: depth, motion vectors, render-resolution 
 
 ### 2.2 Optional inputs consumed by the Streamline SDK `sl.dlss` plugin implementation
 
-The local source explicitly attempts to read these optional tags:
+The Streamline SDK plugin implementation explicitly attempts to read these optional tags:
 
 - `kBufferTypeExposure` — 1x1 exposure texture;
 - `kBufferTypeTransparencyHint` — transparency/translucency hint;

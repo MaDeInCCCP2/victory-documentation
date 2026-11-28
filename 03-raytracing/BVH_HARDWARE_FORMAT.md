@@ -291,7 +291,7 @@ This is a compatibility fallback, not a performance path.
 ---
 
 
-## 11. Unresolved gaps and acquisition priorities
+## 10. Unresolved gaps and acquisition priorities
 
 Highest-value missing/uncertain data:
 

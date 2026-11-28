@@ -2,7 +2,7 @@
 
 ## 0. API surface organization — critical for implementation
 
-- The console D3D12 API = PC D3D12 API (as documented on Microsoft Docs) **plus Xbox extensions**. The GDK reference only documents the extensions; anything not mentioned is assumed to match PC.
+- The console D3D12 API = PC D3D12 API (as documented on Microsoft Docs) **plus Xbox extensions**. The GDK reference only documents the extensions; anything not mentioned is assumed to match PC. Interface-version numbers in the inventory below are illustrative rather than exhaustive.
 - Two header/library pairs exist:
   - `d3d12_x.h` / `d3d12_x.lib` — cross-generation API (Xbox One family *and* Xbox Series). Reference pages marked "Xbox One family" mostly still apply to Series consoles; the docset is unified. **Caveat:** some of these pages describe Xbox-One-only hardware behavior (ESRAM, `SetGpuMemoryPriorityX`). Verify against Series-specific docs before trusting hardware claims.
   - `d3d12_xs.h` / `d3d12_xs.lib` — Series-X|S-only extensions (e.g. `Signal2X`, `SyncTopOfPipeX`, `ResourceBarrierX`, enhanced-barrier resource creation, XDXR batching, live debugging). Reference pages marked "Xbox Series consoles".

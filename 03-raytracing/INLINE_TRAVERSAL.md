@@ -235,7 +235,7 @@ Differential tests should cover miss, opaque hit, alpha-rejected hit, procedural
 ---
 
 
-## 11. Unresolved gaps
+## 10. Unresolved gaps
 
 1. **[G]** Actual local header source is missing; this is the largest blocker to byte-accurate inline traversal analysis.
 2. **[G]** Exact traversal state layout and stack-overflow behavior for short/long stack variants.
