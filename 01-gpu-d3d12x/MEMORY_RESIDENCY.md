@@ -1,7 +1,5 @@
 # Memory, Residency, and GPU Virtual Memory on Xbox Series X|S
 
-For emulator/compatibility-layer implementation. Sources: `features/graphics/graphics-memory-overview.md`, `features/console/memory/*`, `xg-memory-overview.md`, xmem reference (`reference/system/xmem/functions/*`), `CopyPageMappingsX` reference pages, DevDays 2024 T05 deck. Exact citations in `EVIDENCE_MAP.md`.
-
 ## 1. The unified memory model
 
 - **Single physical memory pool** shared by CPU and GPU (UMA) — there is no separate VRAM. Series X: 16 GiB GDDR6 (320-bit); Series S: 10 GiB GDDR6 (128-bit). The GPU-optimal/standard bandwidth split is a *physical address range* property, not a device distinction.

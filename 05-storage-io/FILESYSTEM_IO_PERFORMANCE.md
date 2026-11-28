@@ -1,7 +1,5 @@
 # File-system and high-rate NVMe I/O performance
 
-Primary evidence: `gdk-dev/console-dev/overviews/file-system/Maximizing_File_Performance_Win32_Scarlett.md`, DirectStorage white papers, GameStackLive 2021 SysTools07, and DevDays 2024 T10 “File I/O at 12+ GB/s”.
-
 ## 1. Xbox Series baseline
 
 Xbox Series X|S replaced rotational storage with NVMe. The title-visible guarantee is **2 GB/s over any 250 ms window** for raw bytes. This guarantee is intentionally stable: OS activity, drive aging, a full drive, or use of approved expansion storage should not change what a well-behaved title observes. Approved expansion NVMe has the same behavioral guarantee as internal storage.

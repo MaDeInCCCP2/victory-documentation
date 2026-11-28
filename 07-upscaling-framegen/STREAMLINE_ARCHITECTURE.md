@@ -1,7 +1,5 @@
 # Streamline architecture for emulator hosts
 
-Evidence: local Streamline SDK **2.14.16**, especially `docs/ProgrammingGuide.md`, `docs/ProgrammingGuideManualHooking.md`, `include/sl_core_api.h`, `include/sl_core_types.h`, `include/sl_hooks.h`, and `include/sl_version.h`. Exact citations are in [EVIDENCE_MAP.md](EVIDENCE_MAP.md).
-
 ## 1. Mental model
 
 Streamline is not one monolithic DLSS library. It is a small plugin host with three layers:

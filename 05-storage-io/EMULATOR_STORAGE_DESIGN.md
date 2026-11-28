@@ -66,7 +66,7 @@ Use fixed-capacity rings indexed by monotonically increasing sequence numbers ra
 
 A small mutex per queue is acceptable initially. The ring fast path can later use a producer mutex plus atomic indices, but semantic behavior matters more than lock-free cleverness. `Enqueue` copies the request exactly as Xbox does. The caller-provided `DSTORAGE_REQUEST` must not be retained.
 
-`Submit` records the current enqueue sequence as the new submission horizon. Auto-submit occurs around the half-capacity pending-entry threshold; because the corpus contradicts itself on `>= half` versus `> half`, implement both modes and default to `>= half` so a title cannot stall merely because exactly half is pending. With auto-submit disabled, a full enqueue waits for an explicit submit from another thread. Implement that with a condition variable for host practicality but preserve the externally visible stall.
+`Submit` records the current enqueue sequence as the new submission horizon. Auto-submit occurs only when pending unsubmitted entries become strictly greater than half of queue capacity; exactly half does not trigger it. With auto-submit disabled, a full enqueue waits for an explicit submit from another thread. Implement that with a condition variable for host practicality but preserve the externally visible stall.
 
 `Close` blocks until all existing enqueued entries complete/fail, then suppresses further completion. New enqueue behavior after close should follow the reference/sample: fail or reject consistently rather than corrupting ring state.
 

@@ -222,15 +222,3 @@ From the August 2023 deck and reference docs:
 6. **[G]** Whether 10x-25x batched-build speedup figures still hold in the 2026 GDK.
 
 ---
-
-## 13. Primary evidence anchors
-
-- `...\features\graphics\newfeatures\raytracing\rt-bvhbuilders.md` — both builders, batching, tuning parameters, refit guidance.
-- `...\features\graphics\newfeatures\raytracing\rt-compression.md` — compression generations.
-- `...\features\graphics\newfeatures\raytracing\rt-kdop.md` — apex point map costs.
-- `...\gc\reference\graphics\d3d12_xs\structs\d3d12xbox_raytracing_build_parameters1/2/3*.md` — parameter fields.
-- `...\d3d12_xs\interfaces\ID3D12GraphicsCommandList4\methods\id3d12graphicscommandlist4_buildraytracingaccelerationstructurebatched2x.md` — batched builds.
-- `...\d3d12_xs\interfaces\ID3D12Device11\methods\*rehydrate*` and `ID3D12GraphicsCommandList8` rehydration refs — March 2024 unified format.
-- DevDays 2024 G10 deck — dehydration/rehydration internals and constraints.
-- Aug 2023 deck slides 27-33 — hang classes.
-- `2026.10-GDKX-SamplesOnly\GDKSamples\Graphics\OfflineRT\readme.md` — end-to-end offline pipeline.

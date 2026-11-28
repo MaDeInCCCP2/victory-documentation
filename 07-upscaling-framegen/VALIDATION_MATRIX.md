@@ -2,8 +2,6 @@
 
 This matrix separates **mechanical integration correctness**, **runtime capability**, **visual quality**, and **independent output evidence**. Passing a smoke test only proves that code executed; it does not prove correct reconstruction, correct interpolation, low latency, or stock hardware support.
 
-Evidence locations for each requirement are catalogued in [EVIDENCE_MAP.md](EVIDENCE_MAP.md).
-
 ## 1. Evidence hierarchy
 
 Use this hierarchy when results conflict:
@@ -157,7 +155,7 @@ VSync / refresh / IFLIP or PresentMode:
 Frame token/marker anomalies:
 Independent measurement method:
 Result:
-Evidence paths:
+Collected evidence:
 Conclusion wording allowed:
 ```
 

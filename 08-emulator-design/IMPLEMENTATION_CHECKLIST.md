@@ -5,7 +5,7 @@ This checklist is staged so each milestone has testable exit criteria. Do not ad
 ## Stage 0 — Evidence, provenance, and safety
 
 - [ ] Create a local evidence index with exact file paths, versions, hashes, and access restrictions.
-- [ ] Record corpus licensing/confidentiality constraints; prohibit copying proprietary code or long text.
+- [ ] Record source licensing/confidentiality constraints; prohibit copying proprietary code or long text.
 - [ ] Define build provenance format: source commit, dirty-diff hash, binary hash, feature flags, environment schema.
 - [ ] Establish sandboxing policy for running native title code.
 - [ ] Implement crash/log collection before any title execution.

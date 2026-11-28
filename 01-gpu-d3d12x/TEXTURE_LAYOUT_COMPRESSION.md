@@ -1,7 +1,5 @@
 # Texture Layout, Swizzling, and Compression Metadata (Scarlett)
 
-For emulator detiling/texture-upload implementation. Sources: `features/graphics/scarlett-tex-layouts.md`, `overviews/gpu-overview.md` (DCC/HTile), `overviews/cmask-decoding.md`, `directx/color-and-depth-compression.md`, xg_xs reference, XBTC docs, ATG 2021 slides 128–131 + DevDays T05 slides 21–26. Exact citations in `EVIDENCE_MAP.md`.
-
 ## 1. Swizzle modes — the 32-mode system
 
 Scarlett tiling is **completely different** from Xbox One tile modes — other than linear, no shared patterns exist (scarlett-tex-layouts.md). Each resource selects one of 32 modes encoded as `XG_SWIZZLE_MODE` (xg_xs reference). Name anatomy: `{BLOCK}_{MICROTILE}[_{PIPEXOR}]`:
@@ -113,5 +111,5 @@ gpu-overview.md + HiZDecode/HiStencil GDK samples:
 
 - Exact bit-level swizzle equations per microtile pattern/element size/XOR mode: not in markdown docs; reverse engineering or sample/tooling inference required.
 - HTile z-plane bitstream packing: sample-source-only.
-- XBTC archive format: documented in `xbtc-archive-format.md` (not yet digested here — see EVIDENCE_MAP for the path).
+- XBTC archive format: not yet fully documented here; reverse engineering or additional licensed format documentation is required.
 - Whether/how DCC keys are endian/ordering-dependent when metadata is read by shaders directly: undocumented.

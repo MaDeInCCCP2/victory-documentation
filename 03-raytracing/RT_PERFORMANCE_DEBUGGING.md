@@ -156,13 +156,3 @@ Confidence tags: **[D]** documented fact, **[S]** sample evidence, **[I]** infer
 5. **[G]** Exact behavior/perf of late-paired quadding beyond the 5-7% size figure.
 
 ---
-
-## 10. Primary evidence anchors
-
-- `...\features\graphics\newfeatures\raytracing\rt-xdxrbestpractices.md` — occupancy, state minimization, traversal hints.
-- `...\features\graphics\overviews\presentations\xfest2022\gc-graphics-xfest-2022-gr09.md` — scheduler memory traffic, inline benefits, LDS occupancy cap.
-- DevDays 2024 `G07.EN_Xbox_Raytracing_Performance.XboxDevDays2024.pptx` — RTPSO occupancy, PIX workflows, leaf internals (slides 47-55).
-- Aug 2023 `2023.08 - XboxRaytracing_UpdatesAndPerformanceAdvice.pptx` slides 27-33 — hang classes.
-- `...\tools\tools-console\pix\gpu\pix-bvh-viewer.md` — viewer capabilities/limits.
-- `...\tools\tools-console\hix\hix.md` + `pix-gpu-debugging.md` — hang investigation infrastructure.
-- `...\features\graphics\newfeatures\raytracing\rt-hardware-design.md` — hardware rates.

@@ -4,7 +4,7 @@
 
 Confidence tags used here:
 
-- **[D]** documented fact in the local Xbox corpus.
+- **[D]** documented Xbox platform fact.
 - **[S]** evidence from a local ATG sample.
 - **[I]** inference or emulator-design conclusion.
 - **[G]** unresolved gap or version-sensitive unknown.
@@ -40,7 +40,7 @@ The important emulator consequence is that XDXR is **not merely a thin rename of
 
 [D] The standalone implementation can be used in shader stages that can allocate LDS/groupshared memory, principally compute and pixel. Compute is strongly preferred by the tooling documentation; PIX ray-path display is not available for inline traversal in draw events.
 
-[G] The local corpus contains references to the headers and sample code that includes them, but **not the headers themselves**. See `INLINE_TRAVERSAL.md`.
+[G] The local documentation contains references to the headers and sample code that includes them, but **not the headers themselves**. See `INLINE_TRAVERSAL.md`.
 
 ### 2.3 Unsupported ray/pipeline flags
 
@@ -108,7 +108,7 @@ The second cannot be executed on a host GPU. The first is what must be reconstru
 
 ### 3.3 Xbox raytracing options subobject
 
-[D] The corpus documents `D3D12XBOX_RAYTRACING_OPTIONS` and a `CD3D12XBOX_RAYTRACING_OPTIONS_SUBOBJECT` helper. The exposed fields include a traversal override type and a deprecated short-stack boolean. Values include default, always-hit, and force-any-hit debug overrides.
+[D] Documented behavior includes `D3D12XBOX_RAYTRACING_OPTIONS` and a `CD3D12XBOX_RAYTRACING_OPTIONS_SUBOBJECT` helper. The exposed fields include a traversal override type and a deprecated short-stack boolean. Values include default, always-hit, and force-any-hit debug overrides.
 
 [I] These are internal/debug-oriented controls. An emulator should record them for diagnostics but should not treat them as part of normal title semantics unless observed in real captures.
 
@@ -271,17 +271,3 @@ These samples prove API shape and intended usage. They are not evidence that the
 - **[G]** How titles in the wild most often encode provenance needed to reconstruct offline serialized RTPSOs.
 
 ---
-
-## 10. Primary evidence anchors
-
-- `...\features\graphics\newfeatures\raytracing\rt-standalone.md` — inline replacement for `RayQuery`, backing-memory note.
-- `...\features\graphics\newfeatures\raytracing\rt-xdxrbestpractices.md` — occupancy, RTPSO and traversal advice.
-- `...\gc\reference\graphics\d3d12_xs\enums\d3d12_root_signature_flags_xs.md` — raytracing/memory-ABI root-signature flags.
-- `...\gc\reference\graphics\d3d12_xs\enums\d3d12_ray_flags.md` — coherent-ray flag value.
-- `...\gc\reference\graphics\d3d12\structs\d3d12_dispatch_rays_desc_public.md` and `...\d3d12_xs\structs\d3d12xbox_dispatch_rays_desc.md` — dispatch and SBT fields.
-- `...\d3d12_xs\interfaces\ID3D12GraphicsCommandList6\methods\id3d12graphicscommandlist6_dispatchraysx.md` — scratch override and sizing notes.
-- `...\d3d12_xs\interfaces\ID3D12StateObjectProperties\methods\id3d12stateobjectproperties_getinformationx.md` plus `d3d12xbox_raytracing_information*.md` — post-link RTPSO information.
-- `...\d3d12_xs\interfaces\ID3D12Device8\methods\id3d12device8_serializestateobjectx.md` and `deserializestateobjectx.md` — offline RTPSO serialization model.
-- DevDays 2024 `G07.EN_Xbox_Raytracing_Performance.XboxDevDays2024.pptx`, slides 36-41 and 47-50 — RTPSO/PIX/occupancy evidence.
-- Aug 2023 `2023.08 - XboxRaytracing_UpdatesAndPerformanceAdvice.pptx`, slides 27-33 — hang and performance pitfalls.
-- `2026.10-GDKX-SamplesOnly\GDKSamples\Graphics\OfflineRT\readme.md` — RTPSO and BVH offline pipeline modes.

@@ -1,7 +1,5 @@
 # Compression, XBTC, and the Memory Decompression Unit
 
-Primary evidence: `features/console/storage/directstorage/directstorage-compression.md`, `directstorage-shuffles.md`, `directstorage-drop-in-decompression.md`, and `features/graphics/newfeatures/xbtc/**`.
-
 ## 1. MDU position in the storage pipeline
 
 The Xbox Series Memory Decompression Unit (MDU) is fixed-function hardware in the DirectStorage path. All storage reads pass through the DirectStorage staging/decryption pipeline; compressed reads then pass through the MDU. Even an uncompressed read is ultimately moved into title memory by the MDU/DMA path rather than by CPU copies.
@@ -82,7 +80,7 @@ Emulation implications:
 
 ## 5. GDeflate: important non-Xbox distinction
 
-**GDeflate is not evidenced as an Xbox Series MDU input format in the inspected console corpus.** The Xbox console documentation consistently names RFC 1950 zlib/Deflate and BCPack. The T10 FileIO deck says PC DirectStorage adds GDeflate and custom codecs. Public Microsoft/NVIDIA documentation describes GDeflate as a parallelized Deflate-family format:
+**GDeflate is not evidenced as an Xbox Series MDU input format in the available console documentation.** The Xbox console documentation consistently names RFC 1950 zlib/Deflate and BCPack. The T10 FileIO deck says PC DirectStorage adds GDeflate and custom codecs. Public Microsoft/NVIDIA documentation describes GDeflate as a parallelized Deflate-family format:
 
 - uncompressed streams are split into independent 64 KiB tiles;
 - within a tile, the bitstream is organized into 32 parallel substreams/lanes;

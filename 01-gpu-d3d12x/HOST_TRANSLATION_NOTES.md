@@ -1,3 +1,7 @@
+# Host Translation Notes for GPU, Memory, and D3D12.X
+
+This document converts the GPU, memory, synchronization, texture, and presentation behavior described in the preceding chapters into concrete host-translation design rules. It separates behavior that must remain semantically faithful from hardware detail that can be approximated or discarded.
+
 ## 1. Semantic — must model faithfully
 
 | # | Console behavior | Why it's correctness-critical | Host translation approach |

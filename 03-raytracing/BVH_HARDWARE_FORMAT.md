@@ -323,20 +323,3 @@ Highest-value missing/uncertain data:
 7. **[G]** Exact changes introduced by post-March-2024 GDK versions.
 
 ---
-
-## 12. Primary evidence anchors
-
-- `...\features\graphics\newfeatures\raytracing\rt-hardware-design.md`:
-  - lines 18-39 hardware/TD/instructions;
-  - lines 41-61 inputs;
-  - lines 65-80 descriptor;
-  - lines 82-128 node types and triangle connectivity;
-  - lines 130-178 triangle returns/remap;
-  - lines 180-243 box formats/returns/extra properties.
-- `...\gc\reference\graphics\d3d12_xs\structs\d3d12xbox_raytracing_canonical_*` — canonical input structures.
-- `...\gc\reference\graphics\d3d12_xs\interfaces\ID3D12GraphicsCommandList4\methods\id3d12graphicscommandlist4_buildraytracingaccelerationstructurefromcanonicalbvh.md` — canonical-build entry point.
-- `...\tools\tools-console\shadercompiler\dxc-xbox-intrinsics.md`, Xbox Series X|S Ray Tracing section around lines 1530-1537 — HLSL intrinsics.
-- DevDays 2024 `G07.EN_Xbox_Raytracing_Performance.XboxDevDays2024.pptx`, slides 54-55 — practical XDXR leaf shape and node-type namespace.
-- `2026.10-GDKX-SamplesOnly\GDKSamples\Graphics\BVHIntrinsic\BVHIntrinsic\Assets\Shaders\Common.hlsli` — sample descriptor, node-pointer, and approximate software implementation.
-- `2026.10-GDKX-SamplesOnly\GDKSamples\Graphics\BVHIntrinsic\BVHIntrinsic\readme.md` — traversal behavior and sample caveats.
-- `2026.10-GDKX-SamplesOnly\GDKSamples\Graphics\OfflineRT\RTBuilder\External\bvhtoy\bvhtoyxbox.cpp` — canonical conversion evidence.

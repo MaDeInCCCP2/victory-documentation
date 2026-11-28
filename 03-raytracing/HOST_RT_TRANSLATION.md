@@ -1,6 +1,6 @@
 # Host RT translation strategies (Xbox Series X|S → PC host)
 
-**Scope.** How an emulator can translate Xbox Series X|S raytracing onto host GPU RT APIs (DXR on D3D12, Vulkan ray tracing, OptiX-class backends). Because the corpus contains **no host-API mapping guidance**, this document is predominantly engineering inference built on the documented Xbox facts in the sibling files. Host-API statements are general graphics-programming knowledge, not Xbox-corpus facts.
+**Scope.** How an emulator can translate Xbox Series X|S raytracing onto host GPU RT APIs (DXR on D3D12, Vulkan ray tracing, OptiX-class backends). Because the documentation contains **no host-API mapping guidance**, this document is predominantly engineering inference built on the documented Xbox facts in the sibling files. Host-API statements are general graphics-programming knowledge, not Xbox-documentation facts.
 
 Confidence tags: **[D]** documented Xbox fact, **[S]** sample evidence, **[I]** inference/design recommendation, **[G]** unresolved gap.
 
@@ -160,7 +160,7 @@ Unified-memory GPUVA mapping simplifies address interpretation but solves none o
 
 ### 5.4 OptiX / CUDA-class backends
 
-[G] No corpus evidence. [I] Generally a poor fit: interop overhead, separate pipeline model, no benefit over host-native DXR/Vulkan for a D3D12-centric emulator. Not recommended except as research.
+[G] No direct evidence. [I] Generally a poor fit: interop overhead, separate pipeline model, no benefit over host-native DXR/Vulkan for a D3D12-centric emulator. Not recommended except as research.
 
 ---
 
@@ -201,7 +201,7 @@ Unified-memory GPUVA mapping simplifies address interpretation but solves none o
 - TMin/TMax edge values; rays originating inside boxes (zero-distance sorting);
 - lane-masking patterns: partially active waves, divergent rays per lane.
 
-Compare hit/miss status, primitive/geometry/instance IDs, hit distance (within fp tolerance), barycentrics (post-remap), and ordering-insensitive aggregate statistics. Capture reference results on real hardware via PIX or documented sample harnesses where possible; otherwise use the corpus-documented semantics as golden.
+Compare hit/miss status, primitive/geometry/instance IDs, hit distance (within fp tolerance), barycentrics (post-remap), and ordering-insensitive aggregate statistics. Capture reference results on real hardware via PIX or documented sample harnesses where possible; otherwise use the documented semantics as golden.
 
 ---
 
@@ -215,9 +215,3 @@ Compare hit/miss status, primitive/geometry/instance IDs, hit distance (within f
 6. **[G]** Exact apex-point-map format for k-DOP instance culling (performance-only on host; can be dropped).
 
 ---
-
-## 10. Primary evidence anchors
-
-- Sibling docs in this directory — all Xbox-side facts.
-- `...\features\graphics\newfeatures\raytracing\rt-xdxr.md` — scheduler/traversal split, extension list.
-- `...\features\graphics\newfeatures\raytracing\rt-hardware-design.md` — instruction semantics for Strategy C.

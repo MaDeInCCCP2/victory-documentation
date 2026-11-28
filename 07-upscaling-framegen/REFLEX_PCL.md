@@ -1,7 +1,5 @@
 # Reflex and PC Latency (PCL) integration
 
-Primary evidence: `docs/ProgrammingGuideReflex.md`, `docs/ProgrammingGuidePCL.md`, `include/sl_reflex.h`, `include/sl_pcl.h`, and the DLSS-G guide. Exact citations are in [EVIDENCE_MAP.md](EVIDENCE_MAP.md).
-
 ## 1. Why Reflex is mandatory with DLSS-G
 
 DLSS Frame Generation delays and sequences real frames so generated frames can be inserted in temporal order. Streamline's DLSS-G guide says Streamline Reflex integration is required and that a separate, non-Streamline Reflex SDK integration cannot be used with DLSS-G. If Reflex activity is absent, `DLSSGStatus::eFailReflexNotDetectedAtRuntime` can be reported.

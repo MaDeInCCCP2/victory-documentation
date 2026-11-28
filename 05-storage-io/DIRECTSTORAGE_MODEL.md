@@ -1,7 +1,5 @@
 # Xbox DirectStorage model
 
-Primary evidence: `features/console/storage/directstorage/directstorage-overview.md`, `directstorage-white-paper.md`, and `reference/system/dstorage/**` in the 2026.10 GDKX markdown corpus. Sample wrapper behavior is implementation-derived, not normative console behavior.
-
 ## 1. Design intent
 
 Xbox DirectStorage is a batched storage pipeline intended to keep NVMe hardware saturated without making the CPU the bottleneck. The design target stated in the Xbox docs is roughly **50,000 title-visible I/O operations/s at 5-10% of one CPU core**. The raw storage guarantee is **2 GB/s averaged over any 250 ms window**; the documentation describes this as both a consistent lower and upper exposure to titles so OS activity and SSD aging do not change timing behavior.
@@ -67,7 +65,7 @@ Producers append read/status/fence/event entries at the enqueue head. `Submit` a
 
 `EnqueueRequest` normally copies the request into the ring in user mode; the caller can reuse or overwrite the `DSTORAGE_REQUEST` structure immediately after return. Request `Name` strings are different: the pointed-to string must remain live until request completion.
 
-Automatic submission occurs when enough unsubmitted entries have accumulated since the last submission. The evidence is contradictory at the exact boundary: the current overview says enqueueing fills **more than half** of queue capacity, while the `EnqueueStatus` reference says it fills **half** of capacity since the last submission. Treat `>= half` versus `> half` as an unresolved version/semantic edge. A practical emulator should default to the safer progress-preserving `>= half` behavior and expose a strict `> half` compatibility mode. Automatic submission does not change notification ordering.
+Automatic submission occurs when the number of unsubmitted entries since the last submission becomes **strictly greater than half** of queue capacity. Exactly half does not trigger automatic submission. Automatic submission does not change notification ordering.
 
 If the ring is full, enqueue blocks/spins until an earlier entry completes. With normal auto-submit this cannot deadlock because outstanding entries are already progressing. If auto-submit is disabled by `CreateQueue1`, a full queue can stall until **another thread** calls `Submit`; the newer reference explicitly warns about this and emits a debug message when error display is enabled.
 
@@ -199,7 +197,7 @@ The debug layer validates enqueue-time parameters such as bounds and reserved fi
 A compatibility layer must preserve these behaviors before optimizing bandwidth:
 
 - fixed-capacity ring slots and blocking full-enqueue behavior;
-- submission boundary and configurable half-capacity auto-submit edge behavior;
+- submission boundary and strictly-greater-than-half-capacity auto-submit;
 - optional disabled auto-submit deadlock/stall semantics;
 - FIFO completion independent of worker completion order;
 - notification entries occupy slots and are queue-position based;

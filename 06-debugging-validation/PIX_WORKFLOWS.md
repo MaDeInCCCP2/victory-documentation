@@ -1,22 +1,6 @@
 # PIX Workflows — Console Reference and Emulator Implications
 
-PIX-on-Xbox is the performance tuning and debugging tool for DirectX 12 titles
-on Xbox consoles (a separate PIX-on-Windows exists for PC). This document
-synthesizes the console PIX documentation in
-`2026.10-GDKX-MarkdownDocsOnly/tools/tools-console/pix/**` and the DevDays 2024
-writeups, then maps each capability to what a Windows-host emulator can use or
-must replace.
-
-Primary sources: `pix/new-timing-captures.md`, `pix/gpu/pix-gpu-capture.md`,
-`pix/gpu-trace/pix-gpu-trace-overview.md`, `pix/gpu-trace/pix-gpu-trace-ui.md`,
-`pix/gpu-trace/pix-gpu-trace-capture.md`, `pix/gpu/pix-counters.md`,
-`pix/gpu/pix-gpu-timing.md`, `pix/gpu/pix-drpix.md`, `pix/gpu/pix-shader-pdbs.md`,
-`pix/pix-cpu-pdb-config.md`, `pix/pix-critical-path.md`,
-`pix/pix-instruction-trace-captures.md`,
-`pix/shader-explorer/pix-shader-explorer-overview.md`,
-`features/graphics/overviews/presentations/xdd2024/whats-new-in-pix-2024.md`,
-`.../gpu-performance-tips-and-tricks.md`,
-`.../optimizing-shader-performance-with-pix-shader-explorer.md`.
+PIX-on-Xbox is the performance tuning and debugging tool for DirectX 12 titles on Xbox consoles; PIX-on-Windows is a separate PC tool. This document explains the console capture types, analysis workflows, symbol requirements, GPU trace/counter model, and the parts a Windows-host emulator can reuse, replace, or only approximate.
 
 ---
 

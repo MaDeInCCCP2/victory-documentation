@@ -1,13 +1,6 @@
 # Crash Dumps, Symbols, and Module Provenance
 
-How Xbox titles produce crash artifacts, how symbols are matched and resolved,
-what system modules exist in the console process, and what all of this means
-
-Primary sources: `features/system/overviews/crash-dumps/retrieving-crash-dumps.md`
-(corpus path under the GDK docs tree), `tools/tools-console/xbWatson/xbwatson.md`,
-`features/common/packaging/subval/create-symbol-bundle-manually.md`,
-`2021.04-DebuggingsymbolsforXDKtitlesrunningonXboxSeriesXandS/XDK_Series_XS_SymStore/**`,
-GDK sample `AdvancedExceptionHandling` (behavior summarized, no code copied).
+How Xbox titles produce crash artifacts, how symbols are matched and resolved, what system modules exist in the console process, and what all of this means for a Windows-host emulator. The focus is artifact structure, exact binary/PDB matching, out-of-process crash handling, symbol-bundle layout, and provenance validation.
 
 ---
 
@@ -134,7 +127,7 @@ feed-based (CPU/GPU/IO/OS) from the start rather than one flat stream.
 
 Windows/Xbox PDB matching is exact: a PDB matches a binary only by
 **GUID + age** (CodeView debug directory) or, for older formats,
-**timestamp + image size**. Consequences visible throughout the corpus:
+**timestamp + image size**. Consequences visible across the platform documentation:
 
 - Rebuilding identical source produces a *different* PDB GUID — symbols for a
   crash dump must come from the exact build.
@@ -242,4 +235,4 @@ procedure documents the exact expected structure:
 | Exact `xbconfig` dump-type key names | Types and configuration paths confirmed; exact key strings not extracted. |
 | Quiesce dump trigger conditions | Concept confirmed via life-cycle doc cross-reference (automatic-suspend-failure dumps); full trigger list not mined. |
 | Crash artifact rotation policy on console | Directional (fixed scratch area); no explicit rotation count found (contrast with the well-documented 20-file `.hix` rotation). |
-| WDP crash-data endpoint details | `windows-device-portal-on-xbox-crash-data.md` exists in corpus, not mined. |
+| WDP crash-data endpoint details | `windows-device-portal-on-xbox-crash-data.md` not yet fully analyzed. |

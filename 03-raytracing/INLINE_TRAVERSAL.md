@@ -33,7 +33,7 @@ Documented variants:
 | `XDXRStandaloneTraverseShortStackNoMultibox.hlsli` | Divergent traversal without support for offline multibox BVHs; potentially slightly faster for runtime-only BVHs |
 | `XDXRStandaloneTraverseLongStack.hlsli` | Maximum stack of 32 nodes; can be faster on some content but can miss hits |
 
-**Explicit local gap.** These files were searched by name in the local corpus and are absent:
+**Explicit local gap.** These files were searched by name in available documentation and are absent:
 
 - `XDXRStandaloneTraverseShortStack.hlsli`
 - `XDXRStandaloneTraverseHT.hlsli`
@@ -254,12 +254,3 @@ Differential tests should cover miss, opaque hit, alpha-rejected hit, procedural
 6. **[G]** Whether later GDKs changed HLSL 2021 template behavior or raylog interfaces.
 
 ---
-
-## 12. Primary evidence anchors
-
-- `...\features\graphics\newfeatures\raytracing\rt-standalone.md` — variants, integration, wave rules, memory, inline AHS/IS.
-- `...\features\graphics\newfeatures\raytracing\rt-xdxr.md` — scheduler contrast and hybrid traversal.
-- `...\features\graphics\overviews\presentations\xfest2022\gc-graphics-xfest-2022-gr09.md` — inline benefits/drawbacks and occupancy/LDS discussion.
-- DevDays 2024 `G10.EN_Xbox_Raytracing_Update.XboxDevDays2024.pptx`, slides 5-15 — templated flags and InlineAHS/IS.
-- Aug 2023 `2023.08 - XboxRaytracing_UpdatesAndPerformanceAdvice.pptx`, slide 29 — wave/threadgroup and GDK mismatch hangs.
-- `...\tools\tools-console\pix\gpu\pix-bvh-viewer.md` — inline raylog requirements and PIX limits.

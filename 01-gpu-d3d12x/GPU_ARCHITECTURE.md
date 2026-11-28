@@ -1,7 +1,5 @@
 # Xbox Series X|S GPU Architecture (Scarlett / RDNA-family)
 
-Deep-dive for emulator/compatibility-layer developers. Summarized from local NDA corpus; see `EVIDENCE_MAP.md` for exact source paths per claim. Primary source: `2026.10-GDKX-MarkdownDocsOnly/features/graphics/overviews/gpu-overview.md` ("GPU overview" below), plus the ATG 2021 Scarlett deck and DevDays 2024 writeups.
-
 > Confidentiality note: this is a paraphrase/summary, not verbatim documentation. Numbers cited as "theoretical" are hardware-spec figures from the docs, not measured application performance.
 
 ## 1. Identity, naming, and positioning

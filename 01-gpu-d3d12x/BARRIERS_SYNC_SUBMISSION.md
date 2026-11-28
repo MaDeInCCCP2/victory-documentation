@@ -1,7 +1,5 @@
 # Barriers, Synchronization, Command Submission, and Presentation
 
-The most emulation-critical document in this set: ordering and visibility rules are *correctness* semantics, not performance detail. Sources: `overviews/gpu-synchronization-scarlett.md` ("sync doc"), `overviews/enhanced-barriers.md` ("EB doc"), `directx/frame-scheduling-and-presentation.md` ("frame doc"), d3d12_xs reference (`Signal2X`, `SyncTopOfPipeX`, `ResourceBarrierX`, suspend/resume), ATG 2021, DevDays GR08. Exact citations in `EVIDENCE_MAP.md`.
-
 ## 1. Hardware synchronization model (the mental model behind the API)
 
 Command buffers are PM4 packet streams consumed by the CP (see GPU_ARCHITECTURE §6). Per sync doc "Command Processor Internals":

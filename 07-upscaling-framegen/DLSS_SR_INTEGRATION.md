@@ -1,7 +1,5 @@
 # DLSS Super Resolution integration for emulator rendering pipelines
 
-Primary evidence: `docs/ProgrammingGuideDLSS.md`, `include/sl_dlss.h`, `docs/DLSS Programming Guide.pdf` version 310.6.0, `source/plugins/sl.dlss/dlssEntry.cpp`, and common constants/resource definitions in `include/sl_consts.h` / `include/sl_core_types.h`. Exact citations are in [EVIDENCE_MAP.md](EVIDENCE_MAP.md).
-
 ## 1. What DLSS SR replaces
 
 DLSS Super Resolution replaces the emulator's primary upscale/anti-alias reconstruction pass for the main scene. It is not a generic sharpen filter and must not be applied independently to secondary outputs such as shadows, reflections, capture thumbnails, or intermediate guest surfaces.

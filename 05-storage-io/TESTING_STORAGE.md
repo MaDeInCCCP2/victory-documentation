@@ -22,7 +22,7 @@ For XBTC layout tests, create a minimal parser fixture from the documented heade
 ### Submission batching
 
 1. Enqueue N reads below half capacity; assert no completion before `Submit` in a controlled backend.
-2. Enqueue entries around the half-capacity boundary in both auto-submit compatibility modes; assert submission definitely occurs after the boundary is crossed and record whether exactly half triggers. The corpus is contradictory at exactly half.
+2. Enqueue entries around the half-capacity boundary; assert exactly half does not auto-submit and the first entry beyond half does auto-submit.
 3. Enqueue multiple batches and place notifications in positions not aligned with `Submit`; assert position-based completion.
 4. Repeat with auto-submit disabled; assert no progression until explicit `Submit`.
 

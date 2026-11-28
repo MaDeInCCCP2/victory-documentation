@@ -5,7 +5,6 @@ artifacts the console produces when that happens, and the debugging surfaces
 titles expect. For each console artifact, the document states what a
 Windows-host emulator can reproduce and what it cannot.
 
-Primary sources: `tools/tools-console/hix/hix.md`, `hix/live-debugging.md`,
 `xhit/xhit-tool.md`, `pix/pix-shader-exceptions-live-debugging.md`,
 `pix/pix-on-demand-live-debugging.md`, `pix/pix-shader-exception-detection.md`,
 `pix/gpu/pix-shader-debugging.md`,
@@ -351,9 +350,9 @@ The GDK mirrors the Windows DRED API family in `d3d12_xs.h`/`d3d12_x.h`
 - `D3D12_DEVICE_REMOVED_EXTENDED_DATA`/`...1` and
   `D3D12_VERSIONED_DEVICE_REMOVED_EXTENDED_DATA` complete the surface.
 
-### 8.2 What is *not* in the corpus (gap, partially closed)
+### 8.2 What is *not* in the documentation (gap, partially closed)
 
-The corpus contains only the API skeletons — no Xbox-specific DRED narrative
+Available documentation contains only the API skeletons — no Xbox-specific DRED narrative
 documentation, no evidence that Xbox titles see Windows-style DRED data, and
 no description of how DRED interacts with the HIX hang pipeline. The console
 evidence (HIX §1) shows hangs are handled by `hix_xs.dll` + callbacks + `.hix`
@@ -451,7 +450,7 @@ detect, and correctly report the same fault class? See
 
 | Gap | Status |
 | --- | --- |
-| Xbox-console runtime behavior of the DRED API family (beyond skeleton presence) | Unverified — no narrative doc in corpus; likely compat surface only. |
+| Xbox-console runtime behavior of the DRED API family (beyond skeleton presence) | Unverified — no complete narrative documentation; likely compat surface only. |
 | Retail Watson upload format for host-generated hangs | Mentioned as upcoming in June-2021-era docs; final state unknown. |
-| PM4 packet opcodes beyond examples (`IT_WAIT_REG_MEM64`, `IT_SET_UCONFIG_REG`, `IT_INDIRECT_BUFFER`, `IT_DISPATCH_DIRECT`, `IT_SET_FAST_EOP_BASE_ADDRESS`) | Only examples visible in dumps; no opcode table in corpus. |
+| PM4 packet opcodes beyond examples (`IT_WAIT_REG_MEM64`, `IT_SET_UCONFIG_REG`, `IT_INDIRECT_BUFFER`, `IT_DISPATCH_DIRECT`, `IT_SET_FAST_EOP_BASE_ADDRESS`) | Only examples visible in dumps; no complete opcode table available. |
 | `EnableLiveDebuggingX` full flag enumeration values | Struct/enum names known; full member list not mined (available in `gc/reference/graphics/d3d12_xs` headers if needed). |

@@ -1,7 +1,5 @@
 # Packaging, XVC deployment, and XBTC assets
 
-Primary evidence: `features/common/packaging/**`, `gdk-dev/console-dev/dev-kits/concepts/deployment.md`, and `features/graphics/newfeatures/xbtc/**`.
-
 ## 1. What XVC is — and what it is not established to be
 
 XVC is the Xbox console package format, normally emitted as `.xvc` by `makepkg.exe`. It is distinct from PC MSIXVC/MSIXVC2 even though the same packaging tool family produces console and PC packages. The October 2026 PC `/msixvc2` improvements do **not** apply to console games; console games continue to use XVC.
@@ -24,7 +22,7 @@ The docs also establish XVC security properties:
 - `/lk` uses a stable content key suitable for devkit testing and submission and enables correct local update-size comparisons;
 - loose/package file access during development is mediated by the platform.
 
-**Unknown/proprietary boundary:** the inspected corpus does not provide a complete XVC container byte format, key derivation details, virtual-disk metadata, block map, integrity tree, deduplication table, or mount algorithm. Do not invent those structures. Treat direct `.xvc` parsing as unsupported until independently specified or licensed.
+**Unknown/proprietary boundary:** there is no complete public specification here for a complete XVC container byte format, key derivation details, virtual-disk metadata, block map, integrity tree, deduplication table, or mount algorithm. Do not invent those structures. Treat direct `.xvc` parsing as unsupported until independently specified or licensed.
 
 ## 2. XVC update layout facts that matter to storage
 
@@ -141,7 +139,7 @@ The 256 KiB cluster case is a strong reason to implement physical-page-array des
 
 ## 7. XBTC tools and implications
 
-XBTC exists as `XBTC.exe` and an `XBTC.dll` API surface. Access to full source is separately licensed and not available merely from the markdown corpus. Important behaviors:
+XBTC exists as `XBTC.exe` and an `XBTC.dll` API surface. Access to full source is separately licensed and not available merely from the available documentation. Important behaviors:
 
 - input can be PNG/TIFF/JPEG or DDS-like texture data;
 - it can BC-encode and optionally export uncompressed DDS;
