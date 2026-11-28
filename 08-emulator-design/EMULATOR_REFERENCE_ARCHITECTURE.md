@@ -77,7 +77,7 @@ module name/version + export -> action:
   emulate(module, implementation)
   host_forward(host dll, constraints)
   title_local(path resolution rules)
-  patch interception shim)
+  patch_interception_shim(constraints)
   stub(reason, ret behavior)
   fail_fast(security/correctness reason)
 ```
@@ -87,6 +87,8 @@ Do not silently return success from unknown APIs. A missing API is either an exp
 ## 4. Unified memory and XMem architecture
 
 ### 4.1 Console contract
+
+Console memory is unified but not uniform. The emulator must preserve partition ownership, title budgets, bandwidth-class visibility, page-size behavior, cache/coherency attributes, graphics-visible mappings, aliasing/remapping rules, and allocation-failure behavior. Physical backing identity and virtual address identity are separate concepts: the same virtual address can be remapped, and the same physical pages can be aliased. GPU-visible memory must obey the graphics protection and initialization rules rather than being treated as an ordinary host heap.
 
 ### 4.2 Recommended emulator memory map
 
@@ -129,7 +131,7 @@ The physical-page authority is the canonical state. No descriptor, texture, comm
 
 ### 6.1 ABI surface
 
-**[Xbox fact]** D3D12.X is similar to PC D3D12 but not identical: PresentX rather than a DXGI swapchain, frame-event scheduling APIs, different heap/display flags, different command-queue thread-safety assumptions, modified resource flags/alignment rules, no COPY list type, retail validation differences, and explicit title responsibility for fence-protected destruction. Evidence: `...\features\graphics\d3d12x\the D3D12.X delta documentation`, `...\features\graphics\directx\the frame-scheduling documentation`.
+**[Xbox fact]** D3D12.X is similar to PC D3D12 but not identical: PresentX rather than a DXGI swapchain, frame-event scheduling APIs, different heap/display flags, different command-queue thread-safety assumptions, modified resource flags/alignment rules, no COPY list type, retail validation differences, and explicit title responsibility for fence-protected destruction.
 
 **[Design]** Keep ABI emulation separate from translation policy:
 
@@ -157,7 +159,7 @@ This separation prevents host implementation details from leaking into title-vis
 
 ### 7.1 Input format
 
-**[Xbox fact]** Xbox shader compilation uses a DXC frontend plus closed Xbox backend. Runtime containers may include DXIL/Xbox metadata and compressed hardware-stage microcode. Evidence: `...\tools\tools-console\shadercompiler\` and the Xbox compiler-define documentation.
+**[Xbox fact]** Xbox shader compilation uses a DXC frontend plus closed Xbox backend. Runtime containers may include DXIL/Xbox metadata and compressed hardware-stage microcode.
 
 ### 7.2 Translation pipeline
 
@@ -224,7 +226,7 @@ Never silently drop non-zero planes or invisible descriptor uses in a correctnes
 
 ### 10.1 Queue semantics
 
-**[Xbox fact]** Scarlett exposes one title graphics queue and multiple compute pipes/hardware queues, but title-visible API behavior is the contract. Enhanced barriers and synchronization have console-specific deviations. Evidence: `...\features\graphics\overviews\the GPU synchronization documentation`, `...\features\graphics\overviews\the GPU architecture documentation`.
+**[Xbox fact]** Scarlett exposes one title graphics queue and multiple compute pipes/hardware queues, but title-visible API behavior is the contract. Enhanced barriers and synchronization have console-specific deviations.
 
 ### 10.2 Fences
 
@@ -232,7 +234,7 @@ Never silently drop non-zero planes or invisible descriptor uses in a correctnes
 
 ### 10.3 Presentation and frame scheduling
 
-**[Xbox fact]** PresentX and frame scheduling APIs are console-specific; presentation is not just DXGI swapchain presentation. Evidence: `...\features\graphics\directx\the frame-scheduling documentation`.
+**[Xbox fact]** PresentX and frame scheduling APIs are console-specific; presentation is not just DXGI swapchain presentation.
 
 **[Design]** Implement presentation as a pipeline stage:
 
@@ -251,7 +253,11 @@ Do not allow host vertical sync or frame generation to reorder title-visible fen
 
 ### 11.1 DirectStorage
 
+Implement DirectStorage as a queue and completion-state machine, not as a thin asynchronous file wrapper. Preserve request ordering, enqueue/submit boundaries, cancellation/error semantics, status/fence/event signaling, destination-memory visibility, compression routing, and the strictly-greater-than-half-capacity auto-submit rule. Host threading and NVMe overlap are implementation details.
+
 ### 11.2 Input
+
+Implement input as a lifecycle-aware service with focus/suspend state, device capability reporting, timestamped input events, and deterministic ordering relative to the emulated frame clock. Do not sample host input directly inside rendering code; normalize it through the runtime service so pause, resume, focus loss, and latency measurement behave consistently.
 
 ### 11.3 Audio
 

@@ -1,6 +1,10 @@
 # PIX Workflows — Console Reference and Emulator Implications
 
-PIX-on-Xbox is the performance tuning and debugging tool for DirectX 12 titles on Xbox consoles; PIX-on-Windows is a separate PC tool. This document explains the console capture types, analysis workflows, symbol requirements, GPU trace/counter model, and the parts a Windows-host emulator can reuse, replace, or only approximate.
+PIX-on-Xbox is the performance tuning and debugging tool for DirectX 12 titles
+on Xbox consoles (a separate PIX-on-Windows exists for PC). This document explains console PIX capabilities and maps each capability to what a Windows-host emulator can use or
+must replace.
+
+
 
 ---
 
@@ -14,6 +18,7 @@ PIX-on-Xbox is the performance tuning and debugging tool for DirectX 12 titles o
 | **Instruction Trace Capture** | Every CPU instruction + cache simulation | Very high | Instruction-count-limited per thread | No |
 | **System Monitor** | Live counter streaming | Low | Continuous | n/a (live) |
 
+Emulator relevance: the *separation of concerns* is the lesson. the emulator should
 implement its own equivalents of (a) a cheap always-on event/timing trace,
 (b) a heavyweight deterministic record/replay capture, and (c) a counters
 stream — rather than one monolithic capture system.
@@ -103,6 +108,7 @@ serialized (e.g., core contention — two same-priority threads on the same
 core). This is the console's answer to "why is my frame time long despite low
 CPU usage."
 
+**Emulator implication**: the emulator's scheduler (emulated CPU threads feeding a
 host GPU submission pipeline) needs the same three correlations:
 (1) emulated-thread → host-thread mapping, (2) host-thread → GPU-submission
 markers, (3) GPU completion → fence wake-ups. Implementing capture-time
@@ -184,6 +190,7 @@ Trace replays perturb timing slightly run-to-run.
 
 **Emulator implication**: the EOP/TOP distinction is exactly what an emulator
 needs for translated command streams — end-to-end latency vs execution
+occupancy. the emulator's own capture format should record both submission and
 completion timestamps per emulated draw/dispatch so that host-side parallelism
 doesn't hide serialization bugs.
 
@@ -249,6 +256,7 @@ The most common cause is differing interpolant configuration (PSOs too
 different / geometry not batched). Mitigation: sort draws by PSO state before
 multithreaded submission. The GPU Contexts timeline shows high context usage.
 
+**Emulator implication**: if the emulator emulates context-dependent state
 incorrectly (e.g., merging state that real hardware keys by context), behavior
 diverges. Conversely the emulator doesn't have hardware contexts at all — but
 titles may have been *tuned* around 7-context behavior, so performance-sensitive
@@ -272,7 +280,7 @@ emulation of submission order still matters.
 
 ### 4.5 Hardware counter catalog (SPM) — the parts that matter for emulation validation
 
-The doc the GPU Trace overview contains scenario tables (caching, geometry,
+The doc `pix-gpu-trace-overview.md` contains scenario tables (caching, geometry,
 latency, memory, pixels, shaders, textures). Key counters for understanding
 what titles measure:
 
@@ -306,7 +314,7 @@ what titles measure:
   `GL2C_PERF_SEL_COMPRESSED_READ_REQ` / `_0_REQ` (DCC/HTile compressed or
   fast-clear reads).
 
-Full block glossary (from the PIX counter documentation and the GPU Trace glossary): CB
+Full block glossary (from `pix-counters.md` and the GPU Trace glossary): CB
 (color), DB (depth/stencil), CP (command processor), GE (geometry engine),
 GL1C/GL2C (L1/L2 caches; GL2C = TCC), GRBM, IA (input assembler), MC (memory
 controller), MDC (metadata cache), PA (primitive assembler), SC (scan
@@ -315,8 +323,11 @@ converter), SE (shader engine), SQ (sequencer), SQC (sequencer caches), SU
 (vertex grouper/tessellator), GDS (global data share), EA (efficiency arbiter).
 
 **Emulator implication**: none of these counters exist for emulated content —
+they describe the *original* hardware. Their value to the emulator is twofold:
 (1) they document microarchitectural behavior titles were tuned against
 (e.g., compressed texture reads, Hi-Z fast clears, parameter-cache pressure);
+(2) they define a naming/modeling vocabulary for the emulator's own counters.
+the emulator should implement counters for *emulated* bottlenecks: detile bytes,
 shader translation cache hits, descriptor remapping cost, fence wait
 frequencies, host GPU idle gaps.
 
@@ -337,8 +348,8 @@ frequencies, host GPU idle gaps.
   Callgraph (with butterfly view), Memory Regions, Memory Region Details.
 - **Memory analysis** — allocation events, custom allocator support, live
   memory pies, virtual-memory views.
-- **File IO analysis** — Win32 (the Win32 file-I/O documentation) and DirectStorage
-  (the DirectStorage analysis documentation) lanes; NVMe write-monitor for the write-limits
+- **File IO analysis** — Win32 (`pix-win32-fileio.md`) and DirectStorage
+  (`pix-directstorage.md`) lanes; NVMe write-monitor for the write-limits
   policy; xbcompress-related decompression events.
 - **Input analysis** — input readings and Dynamic Latency Input events.
 
@@ -407,9 +418,11 @@ canonical reference for how titles are expected to organize shader symbols.
   retail builds; recommended because retail HIX dumps use PIX brackets to
   localize hangs.
 
+**Emulator implication**: the emulator must implement the PIX3 API surface for
 compatibility. Two design options: (a) no-op everything (fast, but loses the
 bracketing information titles provide — information that is *exactly* what an
 emulator needs for its own diagnostics); or (b) implement PIX event capture
+into the emulator's own tracing. Recommendation: implement (b) — the events are
 free semantic metadata (frame structure, pass names) provided by the title.
 
 ---
@@ -418,8 +431,16 @@ free semantic metadata (frame structure, pass names) provided by the title.
 
 | Task | Console tool | Windows-host emulator equivalent |
 | --- | --- | --- |
+| Frame timing/dependency analysis | Timing Captures | the emulator internal trace + PIX-on-Windows timing capture of the host-emulator process; ETW. |
+| Per-draw GPU state inspection | GPU Captures on devkit | PIX-on-Windows GPU capture of the emulator's host D3D12 work — valid for *translated* output, not original input. |
+| Multi-frame GPU counter trends | GPU Trace (SQTT/SPM) | Host vendor tools (Nsight/RGP) measure host GPU; the emulator counters measure emulation layer. |
+| Shader perf analysis (register pressure, issue cost) | Shader Explorer | Host-side shader analysis of *translated* shaders is only meaningful for host output. Original Xbox ISA analysis requires the emulator's own static analysis of captured shader binaries. |
+| CPU cache optimization | Instruction Trace Captures | Host profilers (VTune/AMD uProf/PIX-on-Windows sampling) for the emulator itself — emulated title code never executes natively. |
+| Input latency | DLI lanes | the emulator input pipeline instrumentation. |
 
+Key divergence warning: **PIX-on-Windows analysis of the emulator measures the
 host-side translation output, not the original Xbox workload.** A bottleneck in
 the host capture may be an artifact of translation (extra barriers, detile
 copies, shader translation overhead) rather than anything the title did.
+Always pair host captures with the emulator's own emulated-work counters before
 drawing conclusions.

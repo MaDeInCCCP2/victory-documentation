@@ -1,6 +1,10 @@
 # Crash Dumps, Symbols, and Module Provenance
 
-How Xbox titles produce crash artifacts, how symbols are matched and resolved, what system modules exist in the console process, and what all of this means for a Windows-host emulator. The focus is artifact structure, exact binary/PDB matching, out-of-process crash handling, symbol-bundle layout, and provenance validation.
+How Xbox titles produce crash artifacts, how symbols are matched and resolved,
+what system modules exist in the console process, and what all of this means
+for the emulator's crash handling and loader emulation.
+
+
 
 ---
 
@@ -80,20 +84,26 @@ crash patterns. Behavior summary (no code reproduced):
 - **AddingDataToWER**: register files with `WerRegisterFile` early (startup,
   not crash time); flush/close before letting WER copy them.
 
+### 1.5 Host-side reality for the emulator — fully reproducible
+
 This is the one console-debugging area where host reproduction is essentially
+free: a Windows-host emulator is a normal Windows process and can use the same Win32/WER
 patterns verbatim. Recommended design:
 
 1. Shared-memory block + named events at emulator startup; on crash, write
    exception record, thread ID, and identity of the running title (executable
-   path, title ID, `.xbld` version stamp — see the validation chapter).
+   path, title ID, `.xbld` version stamp — see `BVT_SUBMISSION_VALIDATION.md`).
+2. Helper process performs the host dump — plus, via a callback into the emulator's
    memory manager, a snapshot of *emulated* memory metadata (guest VA → host
    VA mappings, emulated module list).
 3. `WerRegisterFile` attachments: rolling emulation log, recent translated
    command-stream chunk, shader-translation cache manifest.
 4. Chain pre-existing unhandled-exception filters exactly as the sample
    prescribes.
+5. If the emulator implements quick-resume-style serialization, treat it like the
    console's suspend path: no crash work during it.
 
+The addition consoles don't have: the emulator should record **which emulated
 subsystem was active** at crash time (CPU emulation, GPU translation, IO) —
 the CPU-side analog of HIX engine-context information.
 
@@ -117,6 +127,7 @@ a crash collector:
   above.
 
 Emulator implication: the *pattern* worth copying is structured multi-feed
+output with user-defined highlight/filter rules — the emulator's logging should be
 feed-based (CPU/GPU/IO/OS) from the start rather than one flat stream.
 
 ---
@@ -127,7 +138,7 @@ feed-based (CPU/GPU/IO/OS) from the start rather than one flat stream.
 
 Windows/Xbox PDB matching is exact: a PDB matches a binary only by
 **GUID + age** (CodeView debug directory) or, for older formats,
-**timestamp + image size**. Consequences visible across the platform documentation:
+**timestamp + image size**. Consequences visible throughout the corpus:
 
 - Rebuilding identical source produces a *different* PDB GUID — symbols for a
   crash dump must come from the exact build.
@@ -205,15 +216,19 @@ procedure documents the exact expected structure:
 
 ---
 
+## 4. Loader-relevant facts for the emulator
+
 1. **`.xbld` provenance**: Xbox executables are PE/PE32+ binaries with a custom
    `.xbld` section carrying the GDK build version stamp (details in
-   the validation chapter). The loader should parse and log it — the
+   `BVT_SUBMISSION_VALIDATION.md`). The loader should parse and log it — the
    most reliable provenance fact available about a game binary.
 2. **Module composition**: the symstore inventory above is the empirical
+   module list of a title process. the emulator reimplements these interfaces; it
    should version its implementation modules consistently because titles may
    query or depend on system-module versions, and because crash analysis
    assumes module lists are meaningful.
 3. **Fail-fast import binding**: unresolved imports are load failures on
+   console, not deferred runtime crashes. the emulator's loader should do the same
    and emit a precise missing-import report — one of the highest-frequency,
    cheapest-to-diagnose emulator failure modes.
 4. **Anti-tamper caveat**: validator docs note anti-tamper technology can
@@ -221,6 +236,7 @@ procedure documents the exact expected structure:
    wrapped or encrypted; the loader should detect and *report* this condition
    rather than crash or misparse.
 5. **Guest symbolication**: host crash dumps contain host PCs, not guest PCs.
+   the emulator should emit a JIT address-map sidecar (guest VA ranges ↔ host code
    ranges, plus original symbols where available) — the emulator analog of a
    symbol server — and translated-shader source maps keyed by original Xbox
    shader hash, mirroring the console's hash-named PDB practice.
@@ -235,4 +251,4 @@ procedure documents the exact expected structure:
 | Exact `xbconfig` dump-type key names | Types and configuration paths confirmed; exact key strings not extracted. |
 | Quiesce dump trigger conditions | Concept confirmed via life-cycle doc cross-reference (automatic-suspend-failure dumps); full trigger list not mined. |
 | Crash artifact rotation policy on console | Directional (fixed scratch area); no explicit rotation count found (contrast with the well-documented 20-file `.hix` rotation). |
-| WDP crash-data endpoint details | the Windows Device Portal crash-data endpoint details not yet fully analyzed. |
+| WDP crash-data endpoint details | `windows-device-portal-on-xbox-crash-data.md` exists in corpus, not mined. |

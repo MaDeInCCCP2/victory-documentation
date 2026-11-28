@@ -1,15 +1,12 @@
 # GPU Hangs, HIX/XHIT, Live Shader Debugging, Shader Exceptions, and DRED
 
+This document is the negative-requirements specification for the emulator's GPU
 emulation: the catalog of ways real titles crash or hang the Xbox GPU, the
 artifacts the console produces when that happens, and the debugging surfaces
 titles expect. For each console artifact, the document states what a
 Windows-host emulator can reproduce and what it cannot.
 
-`xhit/xhit-tool.md`, `pix/pix-shader-exceptions-live-debugging.md`,
-`pix/pix-on-demand-live-debugging.md`, `pix/pix-shader-exception-detection.md`,
-`features/graphics/overviews/presentations/xdd2024/gpu-debugging-tips-and-tricks.md`,
-DRED skeletons in `gc/reference/graphics/d3d12/{enums,structs}/*dred*`,
-`gc/reference/graphics/d3d12_x*/**/id3d12device*_*.md` API references.
+
 
 ---
 
@@ -80,6 +77,7 @@ examples of the output grammar:
 
 Hang buckets are the aggregation key in Partner Center (see §10).
 
+**Emulator implication**: the emulator should implement the same *style* of
 first-pass automatic diagnosis over its own hang artifacts: which engine
 context was active, what the last completed vs first incomplete work items
 were, whether any fence wait was outstanding (address, expected vs current
@@ -123,6 +121,7 @@ shows the naming payoff: API fence objects named e.g. `m_fenceGraphicsToCompute`
 `m_fenceComputeToDma`, `m_fenceDmaToGraphics` plus custom fence memory
 locations named `goodFence`/`badFence`.
 
+Example `-shaderdisasm` output facts worth noting for the emulator's shader work:
 disassembly shows VGPR/SGPR counts, wave32/64 mode in the header, GFX10-style
 instructions (`s_waitcnt vmcnt`, `buffer_load_dword … idxen`,
 `s_and_saveexec_b64`, `s_cbranch_execz`, `s_endpgm`, `s_code_end` padding,
@@ -144,12 +143,14 @@ fence values to non-GPU-writable memory, waiting on unsignaled fences.
 - Payoff: the hang analysis resolves a waiting address to "the
   `ID3D12Fence` object (0x… "Frame Progress Fence")" instead of a bare VA.
 
+**Emulator implication — direct design requirement**: the emulator implements
 `Wait64BitValueX`/`Wait32BitValueX`/`InsertWaitOnMemory`-style primitives and
 `ID3D12Fence` semantics itself. It must therefore (a) implement the naming
 APIs as first-class, (b) track custom fence locations in its own wait-chain
 analysis, and (c) reproduce the console's failure modes faithfully: a wait on
 memory that is never signaled must hang the emulated command processor the
 same way (not error out early, not spin the host CPU), because titles may
+depend on the exact timeout/watchdog behavior. the emulator's own hang artifact
 should record the same triple: address, reference value+mask, current value.
 
 ---
@@ -163,6 +164,7 @@ callback. Inspected in PIX's Memory view (first 8 bytes = metadata) or
 extracted with `hix.exe -devblobs`. Planned (per docs) to be included in
 host-generated retail dumps uploaded to Watson.
 
+**Emulator implication**: trivially supportable and high-value — the emulator can
 write blobs into its own crash/hang artifacts. Implement the API; even a
 no-op-with-log is better than failing the call.
 
@@ -233,6 +235,7 @@ the masked behavior.
 
 ### 6.4 Emulator implications — major
 
+the emulator controls shader translation and execution environment, so it can
 implement exception detection *better* than console in some ways and must be
 careful in others:
 
@@ -241,6 +244,7 @@ careful in others:
   must match what masked Xbox hardware produced, or rendering diverges from
   real hardware. Document per-instruction numeric behavior as a shader-
   translation conformance requirement.
+2. **the emulator can offer a strict mode** that unmasks exceptions (trap on NaN/
   div-zero/OOB) — invaluable for debugging titles, directly analogous to
   `EnableLiveDebuggingX`.
 3. Memory-violation detection (OOB resource indexing, writes to read-only
@@ -305,7 +309,7 @@ recommended for retail. Flags include `NO_TERMINATION`, `NO_BREAK` (skips
 create+signal a fence, poll `GetCompletedValue` with a ~5 s timeout, then
 report. PIX's Report GPU Halt tile (March 2024+) offers the same without code.
 
-### 7.4 Offline shader debugging limitations (from the shader-debugging documentation)
+### 7.4 Offline shader debugging limitations (from pix-shader-debugging.md)
 
 - **Spilled variables** (scratch memory) not inspectable.
 - **Dead code** variables never inspectable; workaround: `__XB_PreserveValue(x)`
@@ -315,6 +319,7 @@ report. PIX's Report GPU Halt tile (March 2024+) offers the same without code.
 
 ### 7.5 Emulator implications
 
+the emulator cannot reproduce hardware-halted wave debugging of *native* shaders,
 but it doesn't need to: it can implement superior equivalents because
 translation is under its control — breakpoints in translated shaders,
 instrumented execution, even deterministic re-execution. The required
@@ -349,9 +354,9 @@ The GDK mirrors the Windows DRED API family in `d3d12_xs.h`/`d3d12_x.h`
 - `D3D12_DEVICE_REMOVED_EXTENDED_DATA`/`...1` and
   `D3D12_VERSIONED_DEVICE_REMOVED_EXTENDED_DATA` complete the surface.
 
-### 8.2 What is *not* in the documentation (gap, partially closed)
+### 8.2 What is *not* in the corpus (gap, partially closed)
 
-Available documentation contains only the API skeletons — no Xbox-specific DRED narrative
+The corpus contains only the API skeletons — no Xbox-specific DRED narrative
 documentation, no evidence that Xbox titles see Windows-style DRED data, and
 no description of how DRED interacts with the HIX hang pipeline. The console
 evidence (HIX §1) shows hangs are handled by `hix_xs.dll` + callbacks + `.hix`
@@ -365,8 +370,12 @@ types exist most plausibly for source compatibility with PC code paths. Treat
 exact runtime behavior of DRED on console as **unverified** — flagged as a
 residual gap.
 
+### 8.3 Host-side reality for the emulator
+
+On Windows, DRED 1.1+ fully works for the emulator's *host* device: auto-breadcrumb
 nodes per command list, page-fault VA with existing/recently-freed allocation
 nodes, enablement control via `ID3D12DeviceRemovedExtendedDataSettings`.
+the emulator should:
 
 1. Enable DRED (forced-on in debug builds) and wire `GetDeviceRemovedReason`
    + DRED decoding into its crash artifacts.
@@ -382,7 +391,7 @@ nodes, enablement control via `ID3D12DeviceRemovedExtendedDataSettings`.
 
 ### 8.4 Device removal causes relevant to emulation
 
-translation layers typically traces to: infinite loops in translated shaders
+In host translation layers, device loss typically traces to: infinite loops in translated shaders
 (wave64 barrier/emulation forms), invalid memory references produced by bad
 descriptor/VA translation, endless GPU work from mistranslated indirect
 arguments, or host TDR triggered by legitimately heavy workloads. The Xbox
@@ -426,8 +435,9 @@ appear in the current tree; presumably architecture-specific). Sample marks
 some cases "(~V)" where validation can't be cleanly disabled so the hang won't
 reproduce in validated builds.
 
+Each scenario is a candidate emulator conformance test: does the emulator survive,
 detect, and correctly report the same fault class? See
-the regression-test fault-injection strategy.
+`REGRESSION_TEST_STRATEGY.md` §fault-injection.
 
 ---
 
@@ -449,7 +459,8 @@ the regression-test fault-injection strategy.
 
 | Gap | Status |
 | --- | --- |
-| Xbox-console runtime behavior of the DRED API family (beyond skeleton presence) | Unverified — no complete narrative documentation; likely compat surface only. |
+| Xbox-console runtime behavior of the DRED API family (beyond skeleton presence) | Unverified — no narrative doc in corpus; likely compat surface only. |
+| Exact `.hix` file format specification | Not documented; only tool-produced/consumed. the emulator cannot parse `.hix`; treat as opaque. |
 | Retail Watson upload format for host-generated hangs | Mentioned as upcoming in June-2021-era docs; final state unknown. |
-| PM4 packet opcodes beyond examples (`IT_WAIT_REG_MEM64`, `IT_SET_UCONFIG_REG`, `IT_INDIRECT_BUFFER`, `IT_DISPATCH_DIRECT`, `IT_SET_FAST_EOP_BASE_ADDRESS`) | Only examples visible in dumps; no complete opcode table available. |
+| PM4 packet opcodes beyond examples (`IT_WAIT_REG_MEM64`, `IT_SET_UCONFIG_REG`, `IT_INDIRECT_BUFFER`, `IT_DISPATCH_DIRECT`, `IT_SET_FAST_EOP_BASE_ADDRESS`) | Only examples visible in dumps; no opcode table in corpus. |
 | `EnableLiveDebuggingX` full flag enumeration values | Struct/enum names known; full member list not mined (available in `gc/reference/graphics/d3d12_xs` headers if needed). |
